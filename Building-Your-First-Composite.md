@@ -21,7 +21,7 @@ public interface IDeveloper
     void Code();
 }
 ```
-Now IDeveloper can be detected as a composite but it has not implementation.<br/>
+Now IDeveloper can be detected as a composite but it does not have an implementation.<br/>
 Let's create a new type that will implement IDeveloper.
 
 ```C#
