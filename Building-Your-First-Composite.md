@@ -63,7 +63,7 @@ class Program
         var container = new CompositeContainer();
 
         container.Configure();
-        developer = container.TryResolve<IDeveloper>();
+        developer = container.Resolve<IDeveloper>();
         developer.Code();
     }
 }
@@ -99,7 +99,7 @@ namespace NCop.Samples
             var container = new CompositeContainer();
 
             container.Configure();
-            developer = container.TryResolve<IDeveloper>();
+            developer = container.Resolve<IDeveloper>();
             developer.Code();
         }
     }
