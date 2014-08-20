@@ -46,10 +46,10 @@ public interface IDeveloper
     void Code();
 }
 ```
-That's all We've finish creating the composite type.<br/>
-Now we need to create an NCopContainer which will handle two things
-* Craft the real implmentation in runtime.
-* Act as a DependencyInjection Container that will resolve are type.
+That's all we've finished creating the composite type.<br/>
+Now we need to create an **NCopContainer **which will handle two things:<br/>
+1. Craft the real implmentation in runtime.<br/>
+2. Act as a Dependency Injection Container that will resolve are type.<br/>
 
 ```C#
 using System;
