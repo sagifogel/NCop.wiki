@@ -47,9 +47,9 @@ public interface IDeveloper
 }
 ```
 That's all we've finished creating the composite type.<br/>
-Now we need to create an **NCopContainer **which will handle two things:<br/>
+Now we need to create an **NCopContainer** which will handle two things:<br/>
 1. Craft the real implmentation in runtime.<br/>
-2. Act as a Dependency Injection Container that will resolve are type.<br/>
+2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
 ```C#
 using System;
@@ -68,4 +68,40 @@ class Program
     }
 }
 ```
-The expected output should be "C#".
+The expected output should be "C#".<br/>
+The end result should be similar to this:
+
+```C#
+using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+
+namespace NCop.Samples
+{   
+    [TransientComposite]
+    [Mixins(typeof(CSharpDeveloperMixin))]
+    public interface IDeveloper
+    {
+        void Code();
+    }
+
+    public class CSharpDeveloperMixin : IDeveloper
+    {
+        public void Code() {
+            Console.WriteLine("C#");
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args) {
+            IDeveloper developer = null;
+            var container = new CompositeContainer();
+
+            container.Configure();
+            developer = container.TryResolve<IDeveloper>();
+            developer.Code();
+        }
+    }
+}
+```
