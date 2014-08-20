@@ -1,4 +1,4 @@
-Composites are the artifacts of **NCop** processing, And are composed from [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
+Composites are the artifacts of **NCop** processing, and are composed from [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
 
 
 The smallest composite type is called **Atom Composite**.<br/>
