@@ -1,5 +1,4 @@
-Composites are the artifacts of **NCop** processing.<br/>
-Composites are a combination of [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
+Composites are the artifacts of **NCop** processing, And are composed from [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
 
 
 
@@ -11,8 +10,7 @@ public interface IDeveloper
     void Code();
 }
 ```
-In order for **NCop** to identify this type as a composite<br/>
-we should annotate the type with **TransientCompositeAttribute**
+In order for **NCop** to identify this type as a composite we should annotate the type with **TransientCompositeAttribute**
 
 ```C#
 using NCop.Composite.Framework;
@@ -34,10 +32,9 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-In order for **NCop** to apply the implementation of CSharpDeveloperMixin to IDeveloper we need <br/>
-to introduce a Mixin. We do that by annotating the composite with a **MixinsAttribute**. <br/>
-with a specification that implemented type is going to be CSharpDeveloperMixin 
-
+In order for **NCop** to apply the implementation of CSharpDeveloperMixin to IDeveloper we need 
+to introduce a Mixin.<br/> We do that by annotating the composite with a **MixinsAttribute** attribute 
+that has a specification of CSharpDeveloperMixin as the implemented type
 ```C#
 using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
