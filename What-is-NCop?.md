@@ -1,0 +1,1 @@
+**NCop** is a framework that implements Composite/Aspect Oriented Programming that encapsulates the concept of Dependency Injection, using the standard .NET.

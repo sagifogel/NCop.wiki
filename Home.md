@@ -1,1 +1,0 @@
-**NCop** is a .NET implementation of Composite/Aspect Oriented Programming.
