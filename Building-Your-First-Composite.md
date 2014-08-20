@@ -34,7 +34,7 @@ public class CSharpDeveloperMixin : IDeveloper
 ```
 In order for **NCop** to apply the implementation of CSharpDeveloperMixin to IDeveloper, we need 
 to introduce a Mixin.<br/> We do that by annotating the composite with a **MixinsAttribute** attribute 
-that has a specification of CSharpDeveloperMixin as the implemented type.
+that has a specification of CSharpDeveloperMixin as the implementation type.
 ```C#
 using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
