@@ -105,5 +105,5 @@ namespace NCop.Samples
     }
 }
 ```
-<a name="#Atom"></a>
+<a name="Atom"></a>
 **Atom Composite is the smallest composite because it acts as the mixin interface and the composite type   altogether.
