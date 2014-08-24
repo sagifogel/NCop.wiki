@@ -7,7 +7,7 @@ Mixins exists in .NET in the form of object oriented interfaces implementation.
 **NCop** allows the notion of multiple inheritance as opposed to .NET object oriented.<br/>
 Mixins fits well with the concept of composition over inheritance.<br/>
 
-#####Single mixin example
+####Single mixin example
 Let's create a new interface type that will inherit its functionality using a mixin.<br/>
 The first thing that we have to do is define an interface and a class that implements the interface. 
 ```C#
@@ -60,7 +60,7 @@ class Program
     }
 }
 ```
-#####Mutliple mixins example
+####Mutliple mixins example
 Now Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
 Composite Oriented Programming strive for decoupling and separation of concerns which does not addressed by Object Oriented.<br/>
 As a person we have multiple roles/tasks in life. <br/>
