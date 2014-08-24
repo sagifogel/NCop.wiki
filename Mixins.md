@@ -136,18 +136,51 @@ public interface IPerson : IDeveloper, IMusician
 Again we need to create an **CompositeContainer**.
 ```C#
 using System;
-using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
 
-class Program
+namespace NCop.Samples
 {
-    static void Main(string[] args) {
-        IPerson person = null;
-        var container = new CompositeContainer();
+	[TransientComposite]
+	[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
+	public interface IPerson : IDeveloper, IMusician
+	{
+	}
 
-        container.Configure();
-        person = container.Resolve<IPerson>();
-        person .Code();
-    }
+	public interface IDeveloper
+	{
+		void Code();
+	}
+
+	public interface IMusician
+	{
+		void Play();
+	}
+
+	public class GuitarPlayerMixin : IMusician
+	{
+		public void Play() {
+			Console.WriteLine("I am playing C# accord with Fender Telecaster");
+		}
+	}
+
+	public class CSharpDeveloperMixin : IDeveloper
+	{
+		public void Code() {
+			Console.WriteLine("C#");
+		}
+	}
+
+	class Program
+	{
+		static void Main(string[] args) {
+			IPerson developer = null;
+			var container = new CompositeContainer();
+
+			container.Configure();
+			developer = container.Resolve<IPerson>();
+			developer.Code();
+		}
+	}
 }
 ```
