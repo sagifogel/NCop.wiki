@@ -38,7 +38,7 @@ public interface IDeveloper
 Now Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
 Composite Oriented Programming strive for decoupling and separation of concerns which does not addressed by Object Oriented.<br/>
 As a person we have multiple roles/tasks in life. <br/>
-A person could be a developer and a musician. <br/>
+For example a person could be a developer and a musician. <br/>
 Let's define these roles as types.<br/>
 ```C#
 public interface IDeveloper
