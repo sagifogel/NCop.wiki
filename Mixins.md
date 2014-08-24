@@ -23,13 +23,18 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-
+Now we need to define a composite type.
+```C#
+public interface IPerson : IDeveloper
+{
+}
+```
 In order for **NCop** to match between interface and implementation we need to annotate the interface with 
 a **MixinsAttribute** attribute.
 
 ```C#
 [Mixins(typeof(CSharpDeveloperMixin))]
-public interface IDeveloper
+public interface IPerson : IDeveloper
 {
     void Code();
 }
