@@ -55,7 +55,7 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
-Now we need to define concretes types that will implement each interface.<br/>
+Now we need to define concrete types that will implement each interface.<br/>
 IPerson will serve the role of the composite.<br/>
 We need to define concrete types only for IDeveloper and IMusician **NCop** will do the rest and craft the 
 IPerson composite type which is constructed from multiple types (roles)<br/>.
@@ -72,12 +72,12 @@ public class CSharpDeveloperMixin : IDeveloper
 public class GuitarPlayerMixin : IMusician
 {
     public void Play() {
-        Console.WriteLine("I am playing C# accord");
+        Console.WriteLine("I am playing C# accord with Fender Telecaster");
     }
 }
 ```
 
-Again we need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.
+Again we need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.<br/>
 
 ```C#
 [Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
