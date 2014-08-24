@@ -106,4 +106,4 @@ namespace NCop.Samples
 }
 ```
 [](#atom)
-Atom Composite acts as the mixin interface and the composite type.
+**Atom Composite acts as the mixin interface and the composite type.
