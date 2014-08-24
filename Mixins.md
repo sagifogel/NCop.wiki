@@ -5,8 +5,9 @@ Mixins exists in .NET in the form of object oriented interfaces implementation.
 > _In object-oriented programming languages, a mixin is a class which contains a combination of methods from other classes. How such a combination is done depends on the language, but it is not by inheritance. If a combination contains all methods of combined classes it is equivalent to multiple inheritance._
 
 **NCop** allows the notion of multiple inheritance as opposed to .NET object oriented.<br/>
-Mixins fits well with the concept of composition over inheritance.<br/><br/>
+Mixins fits well with the concept of composition over inheritance.<br/>
 
+#####Single mixin example
 Let's create a new interface type that will inherit its functionality using a mixin.<br/>
 The first thing that we have to do is define an interface and a class that implements the interface. 
 ```C#
@@ -33,13 +34,12 @@ public interface IDeveloper
     void Code();
 }
 ```
-
+#####Mutliple mixins example
 Now Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
 Composite Oriented Programming strive for decoupling and separation of concerns which does not addressed by Object Oriented.<br/>
-
-######Mixins by example 
-As a person we have multiple roles/tasks in life. 
-A person could be a developer and a musician. Let's define these roles as types.<br/>
+As a person we have multiple roles/tasks in life. <br/>
+A person could be a developer and a musician. <br/>
+Let's define these roles as types.<br/>
 ```C#
 public interface IDeveloper
 {
@@ -58,8 +58,7 @@ public interface IPerson : IDeveloper, IMusician
 Now we need to define concrete types that will implement each interface.<br/>
 IPerson will serve the role of the composite.<br/>
 We need to define concrete types only for IDeveloper and IMusician **NCop** will do the rest and craft the 
-IPerson composite type which is constructed from multiple types (roles)<br/>.
-
+IPerson composite.<br/>
 Let's define the concrete types.
 ```C#
 public class CSharpDeveloperMixin : IDeveloper
