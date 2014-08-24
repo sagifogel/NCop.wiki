@@ -36,7 +36,6 @@ a **MixinsAttribute** attribute.
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IPerson : IDeveloper
 {
-    void Code();
 }
 ```
 #####Mutliple mixins example
