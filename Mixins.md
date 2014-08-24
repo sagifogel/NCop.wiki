@@ -7,10 +7,82 @@ Mixins exists in .NET in the form of object oriented interfaces implementation.
 **NCop** allows the notion of multiple inheritance as opposed to .NET object oriented.<br/>
 Mixins fits well with the concept of composition over inheritance.<br/><br/>
 
-Let's create a new interface type that will inherit its functionality using mixins. 
+Let's create a new interface type that will inherit its functionality using a mixin.<br/>
+The first thing that we have to do is define an interface and a class that implements the interface. 
 ```C#
 public interface IDeveloper
 {
     void Code();
+}
+
+public class CSharpDeveloperMixin : IDeveloper
+{
+    public void Code() {
+        Console.WriteLine("C#");
+    }
+}
+```
+
+In order for **NCop** to match between interface and implementation we need to annotate the interface with 
+a **MixinsAttribute** attribute.
+
+```C#
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper
+{
+    void Code();
+}
+```
+
+Now Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
+Composite Oriented Programming strive for decoupling and separation of concerns which does not addressed by Object Oriented.<br/>
+
+######Mixins by example 
+As a person we have multiple roles/tasks in life. 
+A person could be a developer and a musician. Let's define these roles as types.<br/>
+```C#
+public interface IDeveloper
+{
+    void Code();
+}
+
+public interface IMusician
+{
+    void Play();
+}
+
+public interface IPerson : IDeveloper, IMusician
+{
+    void Code();
+}
+```
+Now we need to define concretes types that will implement each interface.<br/>
+IPerson will serve the role of the composite.<br/>
+We need to define concrete types only for IDeveloper and IMusician **NCop** will do the rest and craft the 
+IPerson composite type which is constructed from multiple types (roles)<br/>.
+
+Let's define the concrete types.
+```C#
+public class CSharpDeveloperMixin : IDeveloper
+{
+    public void Code() {
+        Console.WriteLine("C#");
+    }
+}
+
+public class GuitarPlayerMixin : IMusician
+{
+    public void Play() {
+        Console.WriteLine("I am playing C# accord");
+    }
+}
+```
+
+Again we need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.
+
+```C#
+[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
+public interface IPerson : IDeveloper, IMusician
+{
 }
 ```
