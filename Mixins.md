@@ -4,6 +4,13 @@ Mixins exists in .NET in the form of object oriented interfaces implementation.
 ###### Defined by Wikipedia:
 > _In object-oriented programming languages, a mixin is a class which contains a combination of methods from other classes. How such a combination is done depends on the language, but it is not by inheritance. If a combination contains all methods of combined classes it is equivalent to multiple inheritance._
 
-**NCop** allows the notion of multiple inheritance as opposed to .NET object oriented.
+**NCop** allows the notion of multiple inheritance as opposed to .NET object oriented.<br/>
+Mixins fits well with the concept of composition over inheritance.<br/><br/>
 
-Mixins fits well with the concept of composition over inheritance.<br/>
+Let's create a new interface type that will inherit its functionality using mixins. 
+```C#
+public interface IDeveloper
+{
+    void Code();
+}
+```
