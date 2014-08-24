@@ -160,7 +160,7 @@ namespace NCop.Samples
 	public class GuitarPlayerMixin : IMusician
 	{
 		public void Play() {
-			Console.WriteLine("I'm playing C# accord with Fender Telecaster");
+			Console.WriteLine("Playing C# accord with Fender Telecaster");
 		}
 	}
 
