@@ -47,7 +47,7 @@ public interface IDeveloper
 }
 ```
 That's all we've finished creating the composite type.<br/>
-Now we need to create an **NCopContainer** which will handle two things:<br/>
+Now we need to create an **CompositeContainer** which will handle two things:<br/>
 1. Craft the real implmentation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
