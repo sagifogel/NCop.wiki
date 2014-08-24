@@ -110,3 +110,21 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
+Again we need to create an **NCopContainer**.
+```C#
+using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+
+class Program
+{
+    static void Main(string[] args) {
+        IPerson person = null;
+        var container = new CompositeContainer();
+
+        container.Configure();
+        person = container.Resolve<IPerson>();
+        person .Code();
+    }
+}
+```
