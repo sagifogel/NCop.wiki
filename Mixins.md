@@ -39,27 +39,48 @@ public interface IPerson : IDeveloper
 {
 }
 ```
-Please note that we used **TransientCompositeAttribute** attribute to indicate that IPerson is a composite type. <br/>
+Please note that we used **TransientCompositeAttribute** attribute to indicate that IPerson is a composite type. <br/><br/>
 That's all we've finished creating the composite type.<br/>
-Now we need to create an **NCopContainer** which will handle two things:<br/>
+Now we need to create an **CompositeContainer** which will handle two things:<br/>
 1. Craft the real implmentation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
 ```C#
 using System;
-using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
 
-class Program
+namespace NCop.Samples
 {
-    static void Main(string[] args) {
-        IPerson person = null;
-        var container = new CompositeContainer();
+	[TransientComposite]
+	[Mixins(typeof(CSharpDeveloperMixin))]
+	public interface IPerson : IDeveloper
+	{
+	}
 
-        container.Configure();
-        person = container.Resolve<IPerson>();
-        person .Code();
-    }
+	public interface IDeveloper
+	{
+		void Code();
+	}
+
+	public class CSharpDeveloperMixin : IDeveloper
+	{
+		public void Code() {
+			Console.WriteLine("C#");
+		}
+	}
+
+	class Program
+	{
+		static void Main(string[] args) {
+			IPerson developer = null;
+			var container = new CompositeContainer();
+
+			container.Configure();
+			developer = container.Resolve<IPerson>();
+			developer.Code();
+		}
+	}
 }
 ```
 ####Mutliple mixins example
@@ -107,12 +128,13 @@ public class GuitarPlayerMixin : IMusician
 Again we need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.<br/>
 
 ```C#
+[TransientComposite]
 [Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
 public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
-Again we need to create an **NCopContainer**.
+Again we need to create an **CompositeContainer**.
 ```C#
 using System;
 using NCop.Mixins.Framework;
