@@ -30,8 +30,8 @@ public interface IPerson : IDeveloper
 }
 ```
 In order for **NCop** to match between interface and implementation we need to annotate the interface with 
-a **MixinsAttribute** attribute.
-
+a **MixinsAttribute** attribute.<br/>
+Please note that we used **TransientCompositeAttribute** attribute to indicate that IPerson is a composite type.
 ```C#
 [TransientComposite]
 [Mixins(typeof(CSharpDeveloperMixin))]
@@ -39,7 +39,6 @@ public interface IPerson : IDeveloper
 {
 }
 ```
-Please note that we used **TransientCompositeAttribute** attribute to indicate that IPerson is a composite type. <br/><br/>
 That's all we've finished creating the composite type.<br/>
 Now we need to create an **CompositeContainer** which will handle two things:<br/>
 1. Craft the real implmentation in runtime.<br/>
