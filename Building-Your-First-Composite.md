@@ -1,7 +1,7 @@
 Composites are the artifacts of **NCop** processing, and composed from [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
 
 
-The smallest composite type is called **Atom Composite** which composed of single type.<br/>
+The smallest composite type is called **[Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite#Atom)** **.<br/>
 The first thing that we have to do is define an interface.
 
 ```C#
@@ -105,3 +105,5 @@ namespace NCop.Samples
     }
 }
 ```
+[](#atom)
+Atom Composite acts as the mixin interface and the composite type.
