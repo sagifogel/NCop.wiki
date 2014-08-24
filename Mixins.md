@@ -72,12 +72,12 @@ namespace NCop.Samples
 	class Program
 	{
 		static void Main(string[] args) {
-			IPerson developer = null;
+			IPerson person = null;
 			var container = new CompositeContainer();
 
 			container.Configure();
-			developer = container.Resolve<IPerson>();
-			developer.Code();
+			person = container.Resolve<IPerson>();
+			person.Code();
 		}
 	}
 }
@@ -174,12 +174,12 @@ namespace NCop.Samples
 	class Program
 	{
 		static void Main(string[] args) {
-			IPerson developer = null;
+			IPerson person = null;
 			var container = new CompositeContainer();
 
 			container.Configure();
-			developer = container.Resolve<IPerson>();
-			developer.Code();
+			person = container.Resolve<IPerson>();
+			person.Code();
 		}
 	}
 }
