@@ -53,7 +53,6 @@ public interface IMusician
 
 public interface IPerson : IDeveloper, IMusician
 {
-    void Code();
 }
 ```
 Now we need to define concretes types that will implement each interface.<br/>
