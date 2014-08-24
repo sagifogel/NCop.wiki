@@ -38,6 +38,28 @@ public interface IPerson : IDeveloper
 {
 }
 ```
+That's all we've finished creating the composite type.<br/>
+Now we need to create an **NCopContainer** which will handle two things:<br/>
+1. Craft the real implmentation in runtime.<br/>
+2. Act as a Dependency Injection Container that will resolve our type.<br/>
+
+```C#
+using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+
+class Program
+{
+    static void Main(string[] args) {
+        IPerson person = null;
+        var container = new CompositeContainer();
+
+        container.Configure();
+        person = container.Resolve<IPerson>();
+        person .Code();
+    }
+}
+```
 #####Mutliple mixins example
 Now Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
 Composite Oriented Programming strive for decoupling and separation of concerns which does not addressed by Object Oriented.<br/>
