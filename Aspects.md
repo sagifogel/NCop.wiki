@@ -2,7 +2,7 @@ Aspects aims to increase modularity by allowing the separation of cross-cutting 
 Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call StartNew method before the code is executed and at the end of the code <br/> you'll call the Stop method.<br/><br/>
 Now you've decided to implement the same pattern in other parts of the system you'll probably find yourself duplicating the code.<br/>
 When it comes to coding the same operation in different areas of the system you can call it crosscutting concern because it "cut across" multiple areas.<br/><br/>
-Another problem that lies within the solution is that you mix code that reflects your domain/business intentions and pure technical <br/>code that hinders the visibility of domain code.<br/>
+Another problem that lies within the solution is that you mix code that reflects your domain/business intentions and pure technical code that hinders the visibility of domain code.<br/>
 Aspects abstracts the actual technical code within distinct parts (classes) that are called concerns which lets you focus on the business code while encapsulating the technical code in a different class. 
 
 ###### Defined by Wikipedia:
