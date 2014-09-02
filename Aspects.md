@@ -1,9 +1,28 @@
-Aspects aims to increase modularity by allowing the separation of cross-cutting concerns.<br/><br/>
-Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call StartNew method before the code is executed and at the end of the code <br/> you'll call the Stop method.<br/><br/>
+Aspects aims to increase modularity by allowing the separation of cross-cutting concerns.
+
+###### Defined by Wikipedia:
+> Aspect-oriented programming entails breaking down program logic into distinct parts (so-called concerns, cohesive areas of functionality). Nearly all programming paradigms support some level of grouping and encapsulation of concerns into separate, independent entities by providing abstractions (e.g., functions, procedures, modules, classes, methods) that can be used for implementing, abstracting and composing these concerns. But some concerns defy these forms of implementation and are called crosscutting concerns because they "cut across" multiple abstractions in a program.
+
+<br/>Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call Start method before the code is executed and at the end of the code <br/> you'll call the Stop method.<br/>
+```C#
+public interface IDeveloper
+{
+    void Code();
+}
+
+public class CSharpDeveloperMixin : IDeveloper
+{
+    public void Code() {
+        var stopwatch = new Stopwatch();
+
+        stopwatch.Start();
+        Console.WriteLine("C#");
+        stopwatch.Stop();
+        Console.WriteLine("Elapsed Ticks: {0}", stopWatch.ElapsedTicks);
+    }
+}
+```
 Now you've decided to implement the same pattern in other parts of the system you'll probably find yourself duplicating the code.<br/>
 When it comes to coding the same operation in different areas of the system you can call it crosscutting concern because it "cut across" multiple areas.<br/><br/>
 Another problem that lies within the solution is that you mix code that reflects your domain/business intentions and pure technical code that hinders the visibility of domain code.<br/>
 Aspects abstracts the actual technical code within distinct parts (classes) which lets you focus on the business code while encapsulating the technical code in a different class. 
-
-###### Defined by Wikipedia:
-> Aspect-oriented programming entails breaking down program logic into distinct parts (so-called concerns, cohesive areas of functionality). Nearly all programming paradigms support some level of grouping and encapsulation of concerns into separate, independent entities by providing abstractions (e.g., functions, procedures, modules, classes, methods) that can be used for implementing, abstracting and composing these concerns. But some concerns defy these forms of implementation and are called crosscutting concerns because they "cut across" multiple abstractions in a program
