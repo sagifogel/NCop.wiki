@@ -1,7 +1,7 @@
 Composites are the artifacts of **NCop** processing, and composed from [Mixins](https://github.com/sagifogel/NCop/wiki/Mixins) and [Aspects](https://github.com/sagifogel/NCop/wiki/Aspects).
 
 
-The smallest composite type is called **[Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite#Atom)** **<br/>
+The smallest composite type is called **[Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite#Atom)** <br/>
 The first thing that we have to do is define an interface.
 
 ```C#
@@ -46,8 +46,8 @@ public interface IDeveloper
     void Code();
 }
 ```
-That's all we've finished creating the composite type.<br/>
-Now we need to create an **CompositeContainer** which will handle two things:<br/>
+That's all, we've finished creating the composite type.<br/>
+Now we need to create a **CompositeContainer** which will handle two things:<br/>
 1. Craft the real implmentation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
@@ -69,7 +69,7 @@ class Program
 }
 ```
 The expected output should be "C#".<br/>
-The end result should be similar to this:
+Your end result should be similar to this:
 
 ```C#
 using System;
