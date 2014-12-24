@@ -3,7 +3,7 @@ Aspects aims to increase modularity by allowing the separation of cross-cutting 
 ###### Defined by Wikipedia:
 > Aspect-oriented programming entails breaking down program logic into distinct parts (so-called concerns, cohesive areas of functionality). Nearly all programming paradigms support some level of grouping and encapsulation of concerns into separate, independent entities by providing abstractions (e.g., functions, procedures, modules, classes, methods) that can be used for implementing, abstracting and composing these concerns. But some concerns defy these forms of implementation and are called crosscutting concerns because they "cut across" multiple abstractions in a program.
 
-<br/>Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call Start method before the code is executed and at the end of the code <br/> you'll call the Stop method.<br/>
+<br/>Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call Start method before the code is executed and at the end of the code you'll call the Stop method.<br/>
 ```C#
 public interface IDeveloper
 {
