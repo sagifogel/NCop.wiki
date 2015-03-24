@@ -1,4 +1,3 @@
-####Single mixin example
 Let's create a new interface type that will inherit its functionality using a mixin.<br/>
 The first thing that we have to do is define an interface and a class that implements the interface. 
 ```C#
