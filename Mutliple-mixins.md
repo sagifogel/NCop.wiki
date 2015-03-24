@@ -1,0 +1,101 @@
+Let's create a new interface type that will inherit its functionality using multiple mixins.<br/>
+Composite Oriented Programming strive for decoupling and separation of concerns which is not addressed by Object Oriented.<br/>
+As a person we have multiple roles/tasks in life. <br/>
+For example a person could be a developer and a musician. <br/>
+Let's define these roles as types.<br/>
+```C#
+public interface IDeveloper
+{
+    void Code();
+}
+
+public interface IMusician
+{
+    void Play();
+}
+
+public interface IPerson : IDeveloper, IMusician
+{
+}
+```
+Now we need to define concrete types that will implement each interface.<br/>
+IPerson will serve the role of the composite.<br/>
+We need to define concrete types only for IDeveloper and IMusician **NCop** will do the rest and craft the 
+IPerson composite.<br/>
+Let's define the concrete types.
+```C#
+public class CSharpDeveloperMixin : IDeveloper
+{
+    public void Code() {
+        Console.WriteLine("C#");
+    }
+}
+
+public class GuitarPlayerMixin : IMusician
+{
+    public void Play() {
+        Console.WriteLine("I am playing C# accord with Fender Telecaster");
+    }
+}
+```
+
+Again we need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.<br/>
+
+```C#
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
+public interface IPerson : IDeveloper, IMusician
+{
+}
+```
+And to create a **CompositeContainer**.
+```C#
+using System;
+using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
+
+namespace NCop.Samples
+{
+	[TransientComposite]
+	[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
+	public interface IPerson : IDeveloper, IMusician
+	{
+	}
+
+	public interface IDeveloper
+	{
+		void Code();
+	}
+
+	public interface IMusician
+	{
+		void Play();
+	}
+
+	public class GuitarPlayerMixin : IMusician
+	{
+		public void Play() {
+			Console.WriteLine("Playing C# accord with Fender Telecaster");
+		}
+	}
+
+	public class CSharpDeveloperMixin : IDeveloper
+	{
+		public void Code() {
+			Console.WriteLine("C#");
+		}
+	}
+
+	class Program
+	{
+		static void Main(string[] args) {
+			IPerson person = null;
+			var container = new CompositeContainer();
+
+			container.Configure();
+			person = container.Resolve<IPerson>();
+			person.Code();
+		}
+	}
+}
+```
