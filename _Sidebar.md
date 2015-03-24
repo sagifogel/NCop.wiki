@@ -14,10 +14,7 @@
           - [[Mutliple mixins]]
     2. [[Aspects]]
           - [[Method Aspects]]
-             - [[OnMethodBoundaryAspect]]
-             - [[MethodInterceptionAspect]]
-        - [[Properties Aspects]]
-             - [[PropertyInterceptionAspect]]
+          - [[Properties Aspects]]          
     3. [[Composites]]
 
 3. IoC
