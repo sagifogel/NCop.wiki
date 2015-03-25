@@ -1,3 +1,3 @@
 [Mixin](https://github.com/sagifogel/NCop/wiki/Mixins) as a [Composite](https://github.com/sagifogel/NCop/wiki/composites) can be achieved by defining an **[Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)**.<br/><br/>
-This is useful if you want **NCop** to serve as plain vanilla IoC container, but to able to craft an new type that can benefit from [[Aspects]] also.
+This is useful if you want **NCop** to serve not only as plain vanilla IoC container,<br/> but also to able to benefit from [[Aspects]] also.
  - [[Building Your First Composite]]
