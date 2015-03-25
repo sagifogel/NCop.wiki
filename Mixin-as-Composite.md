@@ -1,2 +1,0 @@
-**Atom Composite** The smallest [composite](https://github.com/sagifogel/NCop/wiki/composites) type which acts as the [mixin](https://github.com/sagifogel/NCop/wiki/Mixins) interface and the composite type altogether.
- - [[Building Your First Composite]]
