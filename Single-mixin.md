@@ -33,7 +33,7 @@ public interface IPerson : IDeveloper
 ```
 That's all, we've finished creating the composite type.<br/>
 Now we need to create a **CompositeContainer** which will handle two things:<br/><br/>
-1. Craft the real implmentation for IPerson in runtime.<br/>
+1. Craft the real implementation for IPerson in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
 ```C#
