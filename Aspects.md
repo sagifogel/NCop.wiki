@@ -83,3 +83,81 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
+The last thing that we have to do is create a **CompositeContainer** which will handle two things:<br/><br/>
+1. Craft the real implmentation in runtime.<br/>
+2. Act as a Dependency Injection Container that will resolve our type.<br/>
+```C#
+using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+
+class Program
+{
+    static void Main(string[] args) {
+        IDeveloper developer = null;
+        var container = new CompositeContainer();
+
+        container.Configure();
+        developer = container.Resolve<IDeveloper>();
+        developer.Code();
+    }
+}
+```
+The expected output should be:<br/>
+ "C# coding"<br/>
+ "Elapsed Ticks: [Number of ticks]"<br/>
+Your end result of the code should be similar to this:
+
+```C#
+using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+using NCop.Aspects.Framework;
+using System.Diagnostics;
+
+namespace NCop.Samples
+{
+    [TransientComposite]
+    [Mixins(typeof(CSharpDeveloperMixin))]
+    public interface IDeveloper
+    {
+        [MethodInterceptionAspect(typeof(StopwatchInterceptionAspect))]
+        void Code();
+    }
+
+    public class CSharpDeveloperMixin : IDeveloper
+    {
+        public void Code() {
+            Console.WriteLine("C# coding");
+        }
+    }
+
+    public class StopwatchInterceptionAspect : ActionInterceptionAspect
+    {
+        private readonly Stopwatch stopwatch = null;
+
+        public StopwatchInterceptionAspect() {
+            stopwatch = new Stopwatch();
+        }
+
+        public override void OnInvoke(ActionInterceptionArgs args) {
+            stopwatch.Restart();
+            base.OnInvoke(args);
+            stopwatch.Stop();
+            Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
+        }
+    }
+
+    class Program
+    {
+        static void Main(string[] args) {
+            IDeveloper developer = null;
+            var container = new CompositeContainer();
+
+            container.Configure();
+            developer = container.Resolve<IDeveloper>();
+            developer.Code();
+        }
+    }
+}
+```
