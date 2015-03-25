@@ -9,7 +9,7 @@
 
 2. Documentation
     1. [[Mixins]]
-          - [[Mixin as composite]]
+          - [[Mixin as a composite]]
           - [[Single mixin]]
           - [[Mutliple mixins]]
     2. [[Aspects]]
