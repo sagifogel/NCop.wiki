@@ -44,7 +44,18 @@ public class StopwatchInterceptionAspect : ActionInterceptionAspect
     }
 }
 ```
-Then we need to refactor the code by removing all the stopwatch related code that hinders the business logic.
+We need to create a composite type.<br/>
+For this purpose we will choose symplicity and apply the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) approach by annotating the IDeveloper with **TransientCompositeAttribute** attribute.
+```c#
+using NCop.Composite.Framework;
+
+[TransientComposite]
+public interface IDeveloper
+{
+    void Code();
+}
+```
+We need to refactor the code by removing all the stopwatch related code that hinders the business logic.
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
@@ -53,3 +64,4 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
+We also need to apply the aspect the code by removing all the stopwatch related code that hinders the business logic.
