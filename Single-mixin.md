@@ -38,6 +38,26 @@ Now we need to create a **CompositeContainer** which will handle two things:<br/
 
 ```C#
 using System;
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+
+class Program
+{
+    static void Main(string[] args) {
+        IDeveloper developer = null;
+        var container = new CompositeContainer();
+
+        container.Configure();
+        developer = container.Resolve<IDeveloper>();
+        developer.Code();
+    }
+}
+```
+The expected output should be "C# coding".<br/>
+Your end result of the code should be similar to this:
+
+```C#
+using System;
 using NCop.Composite.Framework;
 using NCop.Mixins.Framework;
 
