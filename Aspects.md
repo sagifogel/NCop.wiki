@@ -74,7 +74,7 @@ public interface IDeveloper
     void Code();
 }
 ```
-We also need to apply the aspect the code by removing all the stopwatch related code that hinders the business logic.<br/>
+We also need to refactor the code by removing all the stopwatch related code that hinders the business logic.<br/>
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
