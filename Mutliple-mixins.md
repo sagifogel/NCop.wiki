@@ -48,7 +48,37 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
-And to create a **CompositeContainer**.
+That's all, we've finished creating the composite type.<br/>
+Now we need to create a **CompositeContainer** which will handle two things:
+
+1. Craft the real implmentation for IPerson in runtime.
+2. Act as a Dependency Injection Container that will resolve our type.
+
+```C#
+using System;
+using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
+
+namespace NCop.Samples
+{
+	class Program
+	{
+		static void Main(string[] args) {
+			IPerson person = null;
+			var container = new CompositeContainer();
+
+			container.Configure();
+			person = container.Resolve<IPerson>();
+			person.Code();
+		}
+	}
+}
+```
+The expected output should be<br/>
+"C# coding"<br/>
+"Playing C# accord with Fender Telecaster"<br/>
+Your end result of the code should be similar to this:
+
 ```C#
 using System;
 using NCop.Composite.Framework;
@@ -95,6 +125,7 @@ namespace NCop.Samples
 			container.Configure();
 			person = container.Resolve<IPerson>();
 			person.Code();
+                        person.Play();
 		}
 	}
 }
