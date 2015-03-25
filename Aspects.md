@@ -55,15 +55,6 @@ public interface IDeveloper
     void Code();
 }
 ```
-We need to refactor the code by removing all the stopwatch related code that hinders the business logic.
-```c#
-public class CSharpDeveloperMixin : IDeveloper
-{
-    public void Code() {
-        Console.WriteLine("C# coding");
-    }
-}
-```
 Applying the aspect can be done using an aspect attribute like **MethodInterceptionAspectAttribue** attribute and supplying the type of the aspect.
 ```c#
 [TransientComposite]
