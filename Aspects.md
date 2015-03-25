@@ -64,4 +64,22 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-We also need to apply the aspect the code by removing all the stopwatch related code that hinders the business logic.
+Applying the aspect can be done using an aspect attribute like **MethodInterceptionAspectAttribue** attribute and supplying the type of the aspect.
+```c#
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper
+{
+    [MethodInterceptionAspect(typeof(StopwatchInterceptionAspect))]
+    void Code();
+}
+```
+We also need to apply the aspect the code by removing all the stopwatch related code that hinders the business logic.<br/>
+```c#
+public class CSharpDeveloperMixin : IDeveloper
+{
+    public void Code() {
+        Console.WriteLine("C# coding");
+    }
+}
+```
