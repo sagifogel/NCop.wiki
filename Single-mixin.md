@@ -44,12 +44,12 @@ using NCop.Composite.Framework;
 class Program
 {
     static void Main(string[] args) {
-        IDeveloper developer = null;
-        var container = new CompositeContainer();
+       IPerson person = null;
+       var container = new CompositeContainer();
 
-        container.Configure();
-        developer = container.Resolve<IDeveloper>();
-        developer.Code();
+       container.Configure();
+       person = container.Resolve<IPerson>();
+       person.Code();
     }
 }
 ```
