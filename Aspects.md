@@ -44,7 +44,7 @@ public class StopwatchInterceptionAspect : ActionInterceptionAspect
     }
 }
 ```
-Then we need to refactor the code by removing all boilerplate code that hinders the business logic.
+Then we need to refactor the code by removing all the stopwatch related code that hinders the business logic.
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
