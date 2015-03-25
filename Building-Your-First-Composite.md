@@ -28,7 +28,7 @@ Let's create a new type that will implement IDeveloper.
 public class CSharpDeveloperMixin : IDeveloper
 {
     public void Code() {
-        Console.WriteLine("C#");
+        Console.WriteLine("C# coding");
     }
 }
 ```
@@ -47,7 +47,7 @@ public interface IDeveloper
 }
 ```
 That's all, we've finished creating the composite type.<br/>
-Now we need to create a **CompositeContainer** which will handle two things:<br/>
+Now we need to create a **CompositeContainer** which will handle two things:<br/><br/>
 1. Craft the real implmentation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
@@ -68,8 +68,8 @@ class Program
     }
 }
 ```
-The expected output should be "C#".<br/>
-Your end result should be similar to this:
+The expected output should be "C# coding".<br/>
+Your end result of the code should be similar to this:
 
 ```C#
 using System;
