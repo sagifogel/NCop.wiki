@@ -45,7 +45,7 @@ public class StopwatchInterceptionAspect : ActionInterceptionAspect
 }
 ```
 We need to create a composite type.<br/>
-For this purpose we will choose symplicity and apply the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) approach by annotating the IDeveloper with **TransientCompositeAttribute** attribute.
+For this purpose and symplicity we will choose to apply the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) approach by annotating the IDeveloper with **TransientCompositeAttribute** attribute.
 ```c#
 using NCop.Composite.Framework;
 
