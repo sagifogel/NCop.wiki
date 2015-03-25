@@ -112,7 +112,7 @@ namespace NCop.Samples
 	public class CSharpDeveloperMixin : IDeveloper
 	{
 		public void Code() {
-			Console.WriteLine("C#");
+			Console.WriteLine("C# coding");
 		}
 	}
 
