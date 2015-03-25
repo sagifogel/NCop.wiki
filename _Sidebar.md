@@ -18,7 +18,7 @@
     3. [[Composites]]
 
 3. IoC
-    1. [NCop IoC]
+    1. [[NCop IoC]]
     2. [[Use another IoC container]]
    
 4. Future
