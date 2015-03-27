@@ -1,3 +1,4 @@
+Please refer to [[Building Your First Composite]] If you haven't read it yet.<br/><br/> 
 Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call Start method before the code is executed and at the end of the code you'll call the Stop method.<br/>
 ```C#
 public interface IDeveloper
