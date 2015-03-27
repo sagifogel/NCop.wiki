@@ -26,7 +26,7 @@ Now you've decided to implement the same pattern in other parts of the system yo
 When it comes to coding the same operation in different areas of the system you can call it crosscutting concern because it "cut across" multiple areas.<br/><br/>
 Another problem that lies within the solution is that you mix code that reflects your domain/business intentions and pure technical code that hinders the visibility of domain code.<br/>
 Aspects abstracts the actual technical code within distinct parts (classes) which lets you focus on the business code while encapsulating the technical code in a different class.<br/><br/>
-First we need to create the Aspect:
+First we need to create the aspect:
 ```c#
 public class StopwatchInterceptionAspect : ActionInterceptionAspect
 {
