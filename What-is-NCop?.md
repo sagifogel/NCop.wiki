@@ -1,10 +1,6 @@
 **NCop** is a framework that implements Composite/Aspect Oriented Programming that encapsulates the concepts of Mixins, Aspects and Dependency Injection, using the standard .NET.
 #Documentation
 
-- [What is NCop?](https://github.com/sagifogel/NCop/wiki/What-is-NCop%3F)
-
-***
-
 1. Getting Started
     1. [Building your first composite (Atom)](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
     1. [[Adding your first Aspect]]
