@@ -14,11 +14,11 @@
           - [[Mutliple mixins]]
     2. [[Aspects]]
           - [[Method Aspects]]
-             - [[Boundary Aspects]]
-                 - [[Action Aspects]]
-                 - [[Funcion Aspects]]
-             - [Interception Aspects](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
-          - [[Properties Aspects]]          
+             - [[Boundary Aspect]]
+                 - [[Action Aspect]]
+                 - [[Funcion Aspect]]
+             - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
+          - [[Properties Aspect]]          
     3. [[Composites]]
 
 3. IoC
