@@ -15,8 +15,8 @@
     2. [[Aspects]]
           - [[Method Aspects]]
              - [[Boundary Aspect]]
-                 - [[Action Aspect]]
-                 - [[Funcion Aspect]]
+                 - [[Action Boundary Aspect]]
+                 - [[Function Boundary Aspect]]
              - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
           - [[Properties Aspect]]          
     3. [[Composites]]
