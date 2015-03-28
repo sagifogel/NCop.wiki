@@ -50,7 +50,7 @@ public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 {
 }
 ```
-When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the subroutine (a.k.a join points):
+When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):
 ```C#
 public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 {
@@ -60,16 +60,16 @@ private readonly Stopwatch stopwatch = null;
         stopwatch = new Stopwatch();
     }
 
-    public override void OnEntry(ActionExecutionArgs args) {
-    }
+    public override void OnEntry(ActionExecutionArgs args) { }
 
-    public override void OnException(ActionExecutionArgs args) {
-    }
+    public override void OnException(ActionExecutionArgs args) { }
 
-    public override void OnExit(ActionExecutionArgs args) {
-    }
+    public override void OnExit(ActionExecutionArgs args) { }
 
-    public override void OnSuccess(ActionExecutionArgs args) {
-    }
+    public override void OnSuccess(ActionExecutionArgs args) { }
 }
 ```
+1. OnEntry - Called before the execution of the method.
+2. OnSuccess - Called when the execution of the methodis done executing and there were no exceptions.
+3. OnException - Called when an unhandled exception has been raised.
+4. OnExit - Called after the execution of the method.
