@@ -5,4 +5,4 @@
 3. [[Mixins]]
 4. [[Aspects]]
 5. [[Composites]]
-6. [[IoC]]
+6. [[NCop IoC]]
