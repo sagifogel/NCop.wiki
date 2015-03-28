@@ -88,7 +88,7 @@ public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
     }
 }
 ```
-In order for **NCop** to apply StopwatchMethodBoundaryAspect as an aspect we need to annotate the 'Code' subroutine with **OnMethodBoundaryAspectAttribute** attribute.
+In order for **NCop** to apply StopwatchMethodBoundaryAspect as an aspect we need to annotate the 'Code' function with **OnMethodBoundaryAspectAttribute** attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -100,7 +100,7 @@ using NCop.Aspects.Framework;
 public interface IDeveloper
 {
     [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
-    void Code();
+    string Code();
 }
 ```
 
@@ -116,20 +116,22 @@ using NCop.Aspects.Framework;
 class Program
 {
     static void Main(string[] args) {
+        string result = null;
         IDeveloper developer = null;
         var container = new CompositeContainer();
 
         container.Configure();
         developer = container.Resolve<IDeveloper>();
-        developer.Code();
+        result = developer.Code();
+        Console.WriteLine(result);
     }
 }
 ```
 The expected output should be:<br/>
  "Code OnEntry"<br/>
- "C# coding"<br/>
  "Elapsed Ticks: [Number of ticks]"<br/>
  "Code OnExit"<br/>
+ "C# coding"<br/>
 Your end result of the code should be similar to this:
 
 ```C#
@@ -146,17 +148,17 @@ namespace NCop.Samples
     public interface IDeveloper
     {
         [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
-        void Code();
+        string Code();
     }
 
     public class CSharpDeveloperMixin : IDeveloper
     {
-        public void Code() {
-            Console.WriteLine("C# coding");
+        public string Code() {
+            return "C# coding";
         }
     }
 
-    public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
+    public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
     {
         private readonly Stopwatch stopwatch = null;
 
@@ -164,34 +166,37 @@ namespace NCop.Samples
             stopwatch = new Stopwatch();
         }
 
-        public override void OnEntry(ActionExecutionArgs args) {
+        public override void OnEntry(FunctionExecutionArgs<string> args) {
             Console.WriteLine("{0} OnEntry", args.Method.Name);
             stopwatch.Restart();
         }
 
-        public override void OnException(ActionExecutionArgs args) {
+        public override void OnException(FunctionExecutionArgs<string> args) {
             Console.WriteLine("{0} OnException", args.Method.Name);
         }
 
-        public override void OnExit(ActionExecutionArgs args) {
+        public override void OnExit(FunctionExecutionArgs<string> args) {
             Console.WriteLine("{0} OnExit", args.Method.Name);
         }
 
-        public override void OnSuccess(ActionExecutionArgs args) {
+        public override void OnSuccess(FunctionExecutionArgs<string> args) {
             stopwatch.Stop();
             Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
+            Console.WriteLine("Return value: {0}", args.ReturnValue);
         }
     }
 
     class Program
     {
         static void Main(string[] args) {
+            string result = null;
             IDeveloper developer = null;
             var container = new CompositeContainer();
 
             container.Configure();
             developer = container.Resolve<IDeveloper>();
-            developer.Code();
+            result = developer.Code();
+            Console.WriteLine(result);
         }
     }
 }
