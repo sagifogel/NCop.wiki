@@ -18,12 +18,12 @@
                  - [[Action Boundary Aspect]]
                  - [[Function Boundary Aspect]]
              - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
-          - [[Property Aspect]]          
+          - [[Property Aspects]]          
     3. [[Composites]]
 
 3. IoC
     1. [[NCop IoC]]
-    2. [[Use another IoC container]]
+    2. [[Integration with other IoC container]]
    
 4. Future
     1. [[Roadmap]]
