@@ -1,6 +1,6 @@
 An aspect that when applied on a method, inserts pieces of code before and after the execution of the method.<br/><br/>
 In order to apply an aspect on a method or a property, the first thing you need to do is write the aspect itself.<br/>
-**NCop** differentiates between functions and subroutines the same way as the .NET delegates (Func<T> and Action).<br/>
+**NCop** differentiates between functions and subroutines the same way as the .NET delegates (System.Func&lt;T&gt; and System.Action).<br/>
 Let's apply the aspect on the same type that we've created in the [[Atom Composite]] example.
 
 ```C#
@@ -24,6 +24,11 @@ We want to apply the aspect on the 'Code' subroutine (it does not returns a valu
 ```C#
 public class StopwatchInterceptionAspect : OnActionBoundaryAspect
 {
+    private readonly Stopwatch stopwatch = null;
+
+    public StopwatchInterceptionAspect() {
+        stopwatch = new Stopwatch();
+    }
 }
 ```
 
@@ -38,10 +43,33 @@ public interface IDeveloper
     void Code(string language);
 }
 ```
-then our aspect would derive from OnActionBoundaryAspect<string>
+then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
 
 ```C#
 public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 {
+}
+```
+When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the subroutine (a.k.a join points):
+```C#
+public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
+{
+private readonly Stopwatch stopwatch = null;
+
+    public StopwatchInterceptionAspect() {
+        stopwatch = new Stopwatch();
+    }
+
+    public override void OnEntry(ActionExecutionArgs args) {
+    }
+
+    public override void OnException(ActionExecutionArgs args) {
+    }
+
+    public override void OnExit(ActionExecutionArgs args) {
+    }
+
+    public override void OnSuccess(ActionExecutionArgs args) {
+    }
 }
 ```
