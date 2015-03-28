@@ -1,4 +1,4 @@
-Let's apply the aspect on the same type that we've created in the [[Atom Composite]] example.
+Let's apply the aspect on the same type that we've created in the [[Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
 
 ```C#
 using NCop.Composite.Framework;
@@ -29,7 +29,7 @@ public class StopwatchInterceptionAspect : OnActionBoundaryAspect
 }
 ```
 
-If the Code subroutine accepted one parameter of type string
+If the Code subroutine accepted one parameter of type string then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
 
 ```C#
 using NCop.Composite.Framework;
@@ -39,10 +39,7 @@ public interface IDeveloper
 {
     void Code(string language);
 }
-```
-then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
 
-```C#
 public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 {
 }
@@ -51,7 +48,7 @@ When you derive from a boundary aspect you'll get the option to insert pieces of
 ```C#
 public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 {
-private readonly Stopwatch stopwatch = null;
+    private readonly Stopwatch stopwatch = null;
 
     public StopwatchInterceptionAspect() {
         stopwatch = new Stopwatch();
