@@ -46,7 +46,7 @@ public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
 ```
 When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):
 ```C#
-public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
+public class StopwatchInterceptionAspect : OnActionBoundaryAspect
 {
     private readonly Stopwatch stopwatch = null;
 
