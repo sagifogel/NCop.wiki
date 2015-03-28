@@ -1,5 +1,19 @@
 Let's change a bit the type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
 We will change the method from a subroutine (method that does not returns a value) to a function.
+```C#
+public interface IDeveloper
+{
+    /// From
+    void Code();
+}
+
+public interface IDeveloper
+{
+    /// To
+    string Code();
+}
+```
+Let's implement the new Mixin.
 
 ```C#
 using NCop.Mixins.Framework;
