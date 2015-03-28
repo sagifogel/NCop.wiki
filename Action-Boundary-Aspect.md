@@ -44,21 +44,21 @@ public interface IDeveloper
     void Code(string language);
 }
 
-public class StopwatchInterceptionAspect : OnActionBoundaryAspect<string>
+public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect<string>
 {
 }
 ```
 When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
 1. OnEntry - Called before the execution of the method.
-2. OnSuccess - Called when the execution of the methodis done executing and there were no exceptions.
+2. OnSuccess - Called when the execution of the method is done executing and there were no exceptions.
 3. OnException - Called when an unhandled exception has been raised.
 4. OnExit - Called after the execution of the method.
 
 Each code piece is called advice. Let's write some code on each advice.
 
 ```C#
-public class StopwatchMethodBoundaryAspect: OnActionBoundaryAspect
+public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
 {
     private readonly Stopwatch stopwatch = null;
 
