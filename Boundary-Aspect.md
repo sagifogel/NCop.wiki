@@ -1,7 +1,7 @@
 An aspect that when applied on a method, inserts pieces of code before and after the execution of the method.<br/><br/>
 In order to apply an aspect on a method or a property, the first thing you need to do is write the aspect itself.<br/>
 **NCop** differentiates between functions and subroutines the same way as the .NET delegates (System.Func&lt;T&gt; and System.Action).<br/>
-Let's apply the aspect on the same type that we've created in the [[Atom Composite]] example.
+Let's apply the aspect on the same type that we've created in the [Atom Composite](Building-Your-First-Composite) example.
 
 ```C#
 using NCop.Composite.Framework;
