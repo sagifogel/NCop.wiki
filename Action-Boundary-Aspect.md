@@ -1,9 +1,11 @@
 Let's apply the aspect on the same type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
 
 ```C#
+using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
 
 [TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
     void Code();
@@ -19,22 +21,24 @@ public class CSharpDeveloperMixin : IDeveloper
 We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from OnActionBoundaryAspect.<br/>
 
 ```C#
-public class StopwatchInterceptionAspect : OnActionBoundaryAspect
+public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
 {
     private readonly Stopwatch stopwatch = null;
 
-    public StopwatchInterceptionAspect() {
+    public StopwatchMethodBoundaryAspect() {
         stopwatch = new Stopwatch();
     }
 }
 ```
 
-If the Code subroutine accepted one parameter of type string then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
+If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
 
 ```C#
+using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
 
 [TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
     void Code(string language);
@@ -54,11 +58,11 @@ When you derive from a boundary aspect you'll get the option to insert pieces of
 Each code piece is called advice. Let's write some code on each advice.
 
 ```C#
-public class StopwatchInterceptionAspect : OnActionBoundaryAspect
+public class StopwatchMethodBoundaryAspect: OnActionBoundaryAspect
 {
     private readonly Stopwatch stopwatch = null;
 
-    public StopwatchInterceptionAspect() {
+    public StopwatchMethodBoundaryAspect() {
         stopwatch = new Stopwatch();
     }
 
@@ -79,5 +83,16 @@ public class StopwatchInterceptionAspect : OnActionBoundaryAspect
         stopwatch.Stop();
         Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
     }
+}
+```
+Now we need to Annotate the 'Code' subroutine with **OnMethodBoundaryAspectAttribute** attribute.
+
+```C#
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper
+{
+    [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
+    void Code();
 }
 ```
