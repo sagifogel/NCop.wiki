@@ -1,4 +1,4 @@
-Getting Started<br/>
-* [[Home]]
-* [Building your first composite (Atom)](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
-* [[Adding your first Aspect]]
+1. [[Home]]
+2. Getting Started
+ * [Building your first composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
+ * [[Adding your first Aspect]]
