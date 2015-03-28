@@ -1,6 +1,3 @@
-
- - [What is NCop?](https://github.com/sagifogel/NCop/wiki/What-is-NCop%3F)
-
 ***
 
 1. Getting Started
