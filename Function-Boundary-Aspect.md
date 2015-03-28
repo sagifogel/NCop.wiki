@@ -19,7 +19,8 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-We want to apply the aspect on the 'Code' function, the function has a string return value, therefore we need to create a new aspect that is derived from OnFunctionBoundaryAspect&lt;string&gt;.<br/>
+We want to apply the aspect on the 'Code' function.<br/>
+The function has a string return value, therefore we need to create a new aspect that is derived from OnFunctionBoundaryAspect&lt;string&gt;.<br/>
 
 ```C#
 public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
@@ -32,7 +33,7 @@ public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
 }
 ```
 
-If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from OnFunctionBoundaryAspect&lt;string, string&gt;
+If the 'Code' function accepted one parameter of type string then our aspect would derive from OnFunctionBoundaryAspect&lt;string, string&gt;
 
 ```C#
 using NCop.Mixins.Framework;
