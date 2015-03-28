@@ -18,7 +18,7 @@
                  - [[Action Boundary Aspect]]
                  - [[Function Boundary Aspect]]
              - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
-          - [[Properties Aspect]]          
+          - [[Property Aspect]]          
     3. [[Composites]]
 
 3. IoC
