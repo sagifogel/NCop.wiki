@@ -14,7 +14,7 @@
           - [[Mutliple mixins]]
     2. [[Aspects]]
           - [[Method Aspects]]
-             - [Boundary Aspects](https://github.com/sagifogel/NCop/wiki/OnMethodBoundaryAspect)
+             - [[Boundary Aspects]]
                  - [[Action Aspects]]
                  - [[Funcion Aspects]]
              - [Interception Aspects](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
