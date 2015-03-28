@@ -88,6 +88,10 @@ public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
 Now we need to Annotate the 'Code' subroutine with **OnMethodBoundaryAspectAttribute** attribute.
 
 ```C#
+using NCop.Mixins.Framework;
+using NCop.Composite.Framework;
+using NCop.Aspects.Framework;
+
 [TransientComposite]
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
