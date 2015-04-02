@@ -34,7 +34,7 @@ public class StopwatchInterceptionAspect : ActionInterceptionAspect
 
     public override void OnInvoke(ActionInterceptionArgs args) {
         stopwatch.Restart();
-        base.OnInvoke(args);
+        args.Proceed();
         stopwatch.Stop();
         Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
     }
