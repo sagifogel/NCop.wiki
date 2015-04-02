@@ -48,7 +48,7 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect<string
 {
 }
 ```
-When you derive from an interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
+When you derive from a method interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
 1. OnInvoke - Invoked instead of the method to which the aspect has been applied.
 
