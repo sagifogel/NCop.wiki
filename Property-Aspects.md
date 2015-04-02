@@ -16,7 +16,7 @@ public class CSharpDeveloperMixin : IDeveloper
     public string Code { get; set; }
 }
 ```
-We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from PropertyInterceptionAspect&lt;string&gt;.<br/>
+We want to apply the aspect on the 'Code' property therefore we need to create a new aspect that is derived from PropertyInterceptionAspect&lt;string&gt;.<br/>
 
 ```C#
 public class LoggerPropertyInterceptionAspect: PropertyInterceptionAspect<string>
