@@ -16,74 +16,36 @@ public class CSharpDeveloperMixin : IDeveloper
     public string Code { get; set; }
 }
 ```
-We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from OnActionBoundaryAspect.<br/>
+We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from PropertyInterceptionAspect&lt;string&gt;.<br/>
 
 ```C#
-public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
-{
-    private readonly Stopwatch stopwatch = null;
-
-    public StopwatchMethodBoundaryAspect() {
-        stopwatch = new Stopwatch();
-    }
+public class LoggerPropertyInterceptionAspect: PropertyInterceptionAspect<string>
+{    
 }
 ```
 
-If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
+When you derive from a property interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
-```C#
-using NCop.Mixins.Framework;
-using NCop.Composite.Framework;
-
-[TransientComposite]
-[Mixins(typeof(CSharpDeveloperMixin))]
-public interface IDeveloper
-{
-    void Code(string language);
-}
-
-public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect<string>
-{
-}
-```
-When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
-
-1. OnEntry - Called before the execution of the method.
-2. OnSuccess - Called when the execution of the method is done executing and there were no exceptions.
-3. OnException - Called when an unhandled exception has been raised.
-4. OnExit - Called after the execution of the method.
+1. OnGetValue - Called when the value of this property is retrieved.
+2. OnSetValue - Called when the value of this property is changed.
 
 Each code piece is called advice. Let's write some code on each advice.
 
 ```C#
-public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
+public class LoggerPropertyInterceptionAspect : PropertyInterceptionAspect<string>
 {
-    private readonly Stopwatch stopwatch = null;
-
-    public StopwatchMethodBoundaryAspect() {
-        stopwatch = new Stopwatch();
+    public override void OnGetValue(PropertyInterceptionArgs<string> args) {
+        Console.WriteLine("OnGetValue");
+        args.ProceedGetValue();
     }
 
-    public override void OnEntry(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnEntry", args.Method.Name);
-        stopwatch.Restart();
-    }
-
-    public override void OnException(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnException", args.Method.Name);
-    }
-
-    public override void OnExit(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnExit", args.Method.Name);
-    }
-
-    public override void OnSuccess(ActionExecutionArgs args) {
-        stopwatch.Stop();
-        Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
+    public override void OnSetValue(PropertyInterceptionArgs<string> args) {
+        Console.WriteLine("OnSetValue");
+        args.ProceedSetValue();
     }
 }
 ```
-In order for **NCop** to apply StopwatchMethodBoundaryAspect as an aspect we need to annotate the 'Code' subroutine with **OnMethodBoundaryAspectAttribute** attribute.
+In order for **NCop** to apply LoggerPropertyInterceptionAspect as an aspect we need to annotate the 'Code' property with **PropertyInterceptionAspectAttribute** attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -94,8 +56,8 @@ using NCop.Aspects.Framework;
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
-    void Code();
+    [PropertyInterceptionAspect(typeof(LoggerPropertyInterceptionAspect))]
+    string Code { get; set; }
 }
 ```
 
@@ -104,9 +66,9 @@ The last thing that we have to do is create a **CompositeContainer** which will 
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 ```C#
 using System;
-using NCop.Mixins.Framework;
-using NCop.Composite.Framework;
 using NCop.Aspects.Framework;
+using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
 
 class Program
 {
@@ -116,23 +78,22 @@ class Program
 
         container.Configure();
         developer = container.Resolve<IDeveloper>();
-        developer.Code();
+        developer.Code = "C# coding";
+        Console.WriteLine(developer.Code);
     }
 }
 ```
 The expected output should be:<br/>
- "Code OnEntry"<br/>
+ "OnSetValue"<br/>
+ "OnGetValue"<br/>
  "C# coding"<br/>
- "Elapsed Ticks: [Number of ticks]"<br/>
- "Code OnExit"<br/>
 Your end result of the code should be similar to this:
 
 ```C#
 using System;
 using NCop.Aspects.Framework;
-using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
-using System.Diagnostics;
+using NCop.Mixins.Framework;
 
 namespace NCop.Samples
 {
@@ -140,42 +101,26 @@ namespace NCop.Samples
     [Mixins(typeof(CSharpDeveloperMixin))]
     public interface IDeveloper
     {
-        [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
-        void Code();
+        [PropertyInterceptionAspect(typeof(LoggerPropertyInterceptionAspect))]
+        string Code { get; set; }
+    }
+
+    public class LoggerPropertyInterceptionAspect : PropertyInterceptionAspect<string>
+    {
+        public override void OnGetValue(PropertyInterceptionArgs<string> args) {
+            Console.WriteLine("OnGetValue");
+            args.ProceedGetValue();
+        }
+
+        public override void OnSetValue(PropertyInterceptionArgs<string> args) {
+            Console.WriteLine("OnSetValue");
+            args.ProceedSetValue();
+        }
     }
 
     public class CSharpDeveloperMixin : IDeveloper
     {
-        public void Code() {
-            Console.WriteLine("C# coding");
-        }
-    }
-
-    public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
-    {
-        private readonly Stopwatch stopwatch = null;
-
-        public StopwatchMethodBoundaryAspect() {
-            stopwatch = new Stopwatch();
-        }
-
-        public override void OnEntry(ActionExecutionArgs args) {
-            Console.WriteLine("{0} OnEntry", args.Method.Name);
-            stopwatch.Restart();
-        }
-
-        public override void OnException(ActionExecutionArgs args) {
-            Console.WriteLine("{0} OnException", args.Method.Name);
-        }
-
-        public override void OnExit(ActionExecutionArgs args) {
-            Console.WriteLine("{0} OnExit", args.Method.Name);
-        }
-
-        public override void OnSuccess(ActionExecutionArgs args) {
-            stopwatch.Stop();
-            Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
-        }
+        public string Code { get; set; }
     }
 
     class Program
@@ -186,7 +131,8 @@ namespace NCop.Samples
 
             container.Configure();
             developer = container.Resolve<IDeveloper>();
-            developer.Code();
+            developer.Code = "C# coding";
+            Console.WriteLine(developer.Code);
         }
     }
 }
