@@ -50,10 +50,7 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect<string
 ```
 When you derive from a boundary aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
-1. OnEntry - Called before the execution of the method.
-2. OnSuccess - Called when the execution of the method is done executing and there were no exceptions.
-3. OnException - Called when an unhandled exception has been raised.
-4. OnExit - Called after the execution of the method.
+1. OnInvoke - Invoked instead of the method to which the aspect has been applied.
 
 Each code piece is called advice. Let's write some code on each advice.
 
@@ -66,20 +63,9 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
         stopwatch = new Stopwatch();
     }
 
-    public override void OnEntry(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnEntry", args.Method.Name);
+    public override void OnInvoke(ActionInterceptionArgs args) {
         stopwatch.Restart();
-    }
-
-    public override void OnException(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnException", args.Method.Name);
-    }
-
-    public override void OnExit(ActionExecutionArgs args) {
-        Console.WriteLine("{0} OnExit", args.Method.Name);
-    }
-
-    public override void OnSuccess(ActionExecutionArgs args) {
+        args.Proceed();
         stopwatch.Stop();
         Console.WriteLine("Elapsed Ticks: {0}", stopwatch.ElapsedTicks);
     }
