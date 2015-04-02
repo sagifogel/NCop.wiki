@@ -1,3 +1,4 @@
+###Building a composite<br/>
 In order to create a composite type **NCop** generates proxies at runtime using System.Reflection.Emit namespace.<br/>This results in proxies that are very efficient that require no reflective invocations.<br/>
 **NCop** object composition is done by implementing the [Decorator pattern](http://en.wikipedia.org/wiki/Decorator_pattern)<br/>
 ###### Defined by Wikipedia:
@@ -5,7 +6,6 @@ In order to create a composite type **NCop** generates proxies at runtime using 
 
 
 Each proxy can decorate multiple target objects, thus allowing the notion of multiple inheritance ([[Mixins]]).<br/>
-**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to add code before and after the actual target invocation ([[Aspects]]).<br/>
 Let's say that the composite will be constructed from IDeveloper and IMusician interfaces.<br/>
 ```C#
 public interface IDeveloper
@@ -43,22 +43,10 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
-By applying the mixins attribute to IPerson **NCop** builds at runtime new proxy type that implements IPerson.<br/>The new type will hold two fields in correspondence to the implemented types like the example below.
+By applying the mixins attribute to IPerson **NCop** builds at runtime new proxy type that implements IPerson.<br/>The new type will hold two fields in correspondence to the implemented types like the example below.<br/>
+Each method of the proxy will delegate the call to the target method. 
 
-```C#
-public class PersonImpl : IPerson
-{     
-    private IMusician musician = null;
-    private IDeveloper developer = null;
-    
-    public PersonImpl() {
-        musician = new GuitarPlayerMixin();
-        developer = new CSharpDeveloperMixin();
-    }
-}
-```
 
-Now each method of the proxy can delegate the call to the target method. 
 ```C#
 public class PersonImpl : IPerson
 {     
@@ -79,4 +67,45 @@ public class PersonImpl : IPerson
     }
 }
 ```
-When you apply an aspect to a method, the call to 
+
+##Applying an aspect<br/>
+**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to add code before and after the actual target invocation ([[Aspects]]).<br/>
+
+```c#
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper
+{
+    [MethodInterceptionAspect(typeof(StopwatchInterceptionAspect))]
+    void Code();
+}
+```
+
+By applying the aspect to the method, **NCop** calls the aspect instance which then calls the target method of the decorated object like the example below:
+
+```c#
+public class StopwatchInterceptionAspect : ActionInterceptionAspect
+{    
+    public virtual void OnInvoke(ActionInterceptionArgs args) {
+        developer.Code();
+    }
+} 
+
+public class PersonImpl : IPerson
+{     
+    private IMusician musician = null;
+    private IDeveloper developer = null;
+    
+    public PersonImpl() {
+        musician = new GuitarPlayerMixin();
+        developer = new CSharpDeveloperMixin();
+    }
+    .
+    .
+    .
+    public void Code() {
+        var aspectArgs = new ActionInterceptionArgs(developer)
+        AspectsRepository.StopwatchAspect.OnInvoke(aspectArgs);
+    }
+}
+```
