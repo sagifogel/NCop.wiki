@@ -1,1 +1,4 @@
-?
+In order to create a composite type **NCop** generates proxies at runtime using System.Reflection.Emit namespace.<br/>This results in proxies that are very efficient that require no reflective invocations.<br/>
+**NCop** object composition is done by implementing the [Decorator pattern](http://en.wikipedia.org/wiki/Decorator_pattern)<br/>
+Each proxy can decorate multiple target objects, thus allowing the notion of multiple inheritance ([[Mixins]]).<br/>
+**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to add code before/after the actual target method/property invocation ([[Aspects]]).<br/>
