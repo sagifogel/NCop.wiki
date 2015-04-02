@@ -52,7 +52,7 @@ When you derive from a method interception aspect you'll get the option to inser
 
 1. OnInvoke - Invoked instead of the method to which the aspect has been applied.
 
-Each code piece is called advice. Let's write some code on each advice.
+Each code piece is called advice. Let's write some code on 'OnInvoke' advice.
 
 ```C#
 public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
