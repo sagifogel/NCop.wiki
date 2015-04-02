@@ -1,4 +1,4 @@
-Let's apply the aspect on the same type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
+Let's change a bit the contract that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by refactoring the 'Code' method to a property.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -8,14 +8,12 @@ using NCop.Composite.Framework;
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    void Code();
+    string Code { get; set; }
 }
 
 public class CSharpDeveloperMixin : IDeveloper
 {
-    public void Code() {
-        Console.WriteLine("C# coding");
-    }
+    public string Code { get; set; }
 }
 ```
 We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from OnActionBoundaryAspect.<br/>
