@@ -127,9 +127,7 @@ class Program
 }
 ```
 The expected output should be:<br/>
- "Code OnEntry"<br/>
  "Elapsed Ticks: [Number of ticks]"<br/>
- "Code OnExit"<br/>
  "C# coding"<br/>
 Your end result of the code should be similar to this:
 
