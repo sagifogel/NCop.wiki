@@ -105,7 +105,7 @@ public class PersonImpl : IPerson
     .
     public void Code() {
         var aspectArgs = new ActionInterceptionArgs(developer)
-        AspectsRepository.StopwatchAspect.OnInvoke(aspectArgs);
+        AspectsRepository.stopwatchInterceptionAspectInstance.OnInvoke(aspectArgs);
     }
 }
 ```
