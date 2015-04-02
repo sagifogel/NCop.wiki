@@ -126,26 +126,26 @@ namespace NCop.Samples
     [Mixins(typeof(CSharpDeveloperMixin))]
     public interface IDeveloper
     {
-        [MethodInterceptionAspect(typeof(StopwatchActionInterceptionAspect))]
-        void Code();
+        [MethodInterceptionAspect(typeof(StopwatchFunctionInterceptionAspect))]
+        string Code();
     }
 
     public class CSharpDeveloperMixin : IDeveloper
     {
-        public void Code() {
-            Console.WriteLine("C# coding");
+        public string Code() {
+            return "C# coding";
         }
     }
 
-    public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
+    public class StopwatchFunctionInterceptionAspect : FunctionInterceptionAspect<string>
     {
         private readonly Stopwatch stopwatch = null;
 
-        public StopwatchActionInterceptionAspect() {
+        public StopwatchFunctionInterceptionAspect() {
             stopwatch = new Stopwatch();
         }
 
-        public override void OnInvoke(ActionInterceptionArgs args) {
+        public override void OnInvoke(FunctionInterceptionArgs<string> args) {
             stopwatch.Restart();
             args.Proceed();
             stopwatch.Stop();
@@ -161,7 +161,7 @@ namespace NCop.Samples
 
             container.Configure();
             developer = container.Resolve<IDeveloper>();
-            developer.Code();
+            Console.WriteLine(developer.Code());
         }
     }
 }
