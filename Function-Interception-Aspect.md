@@ -47,7 +47,7 @@ public class StopwatchFunctionInterceptionAspect : FunctionInterceptionAspect<st
 }
 ```
 
-If the 'Code' function accepted one parameter of type string then our aspect would derive from<br/> FunctionInterceptionAspect&lt;string, string&gt;
+If the 'Code' function accepted one parameter of type string then our aspect would derive from  FunctionInterceptionAspect&lt;string, string&gt;
 
 ```C#
 using NCop.Mixins.Framework;
