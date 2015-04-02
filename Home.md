@@ -4,8 +4,9 @@
 #Documentation
 
 1. Getting Started
-    1. [Building your first composite (Atom)](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
-    1. [[Adding your first Aspect]]
+    - [Building your first composite (Atom)](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
+    - [[Adding your first Aspect]]
+    - [[How does it work?]]
 
 2. Documentation
     1. [[Mixins]]
