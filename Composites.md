@@ -4,7 +4,7 @@ In order to create a composite type **NCop** generates proxies at runtime using 
 
 For a more detailed information on how this process is done please refer to [[How does it work?]].<br/>
 ###Composite Lifetime
-After **NCop** is done crafting the composite type it registers the new type in the IoC.<br/>
+After **NCop** is done crafting the composite type it registers the new type in the [IoC](https://github.com/sagifogel/NCop/wiki/NCop-IoC).<br/>
 Currently **NCop** supports two types of composite lifecycle:
  * TransientComposite - A new object is created for each logical request.
 ```c#
