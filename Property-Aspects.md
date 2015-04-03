@@ -1,4 +1,4 @@
-Let's change a bit the contract that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by refactoring the 'Code' method to a property.
+Let's change a bit the contract that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by refactoring the `Code` method to a property.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -16,7 +16,7 @@ public class CSharpDeveloperMixin : IDeveloper
     public string Code { get; set; }
 }
 ```
-We want to apply the aspect on the 'Code' property therefore we need to create a new aspect that is derived from PropertyInterceptionAspect&lt;string&gt;.<br/>
+We want to apply the aspect on the `Code` property therefore we need to create a new aspect that is derived from `PropertyInterceptionAspect<string>`.<br/>
 
 ```C#
 public class LoggerPropertyInterceptionAspect: PropertyInterceptionAspect<string>
@@ -45,7 +45,7 @@ public class LoggerPropertyInterceptionAspect : PropertyInterceptionAspect<strin
     }
 }
 ```
-In order for **NCop** to apply LoggerPropertyInterceptionAspect as an aspect we need to annotate the 'Code' property with **PropertyInterceptionAspectAttribute** attribute.
+In order for **NCop** to apply LoggerPropertyInterceptionAspect as an aspect we need to annotate the `Code` property with `PropertyInterceptionAspectAttribute` attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -61,7 +61,7 @@ public interface IDeveloper
 }
 ```
 
-The last thing that we have to do is create a **CompositeContainer** which will handle two things:<br/><br/>
+The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 ```C#
