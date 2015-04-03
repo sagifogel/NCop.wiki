@@ -18,12 +18,6 @@ public class CSharpDeveloperMixin : IDeveloper
 ```
 We want to apply the aspect on the `Code` property therefore we need to create a new aspect that is derived from `PropertyInterceptionAspect<string>`.<br/>
 
-```C#
-public class SimplePropertyInterceptionAspect : PropertyInterceptionAspect<string>
-{    
-}
-```
-
 When you derive from a property interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
 1. OnGetValue - Called when the value of this property is retrieved.
