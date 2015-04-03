@@ -1,4 +1,4 @@
-Let's apply the aspect on the same type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
+Let's apply the aspect on the same type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -18,7 +18,7 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from ActionInterceptionAspect.<br/>
+We want to apply the aspect on the `Code` subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from `ActionInterceptionAspect`.<br/>
 
 ```C#
 public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
@@ -31,7 +31,7 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
 }
 ```
 
-If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from ActionInterceptionAspect&lt;string&gt;
+If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from `ActionInterceptionAspect<string>`
 
 ```C#
 using NCop.Mixins.Framework;
@@ -52,7 +52,7 @@ When you derive from a method interception aspect you'll get the option to inser
 
 1. OnInvoke - Invoked instead of the method to which the aspect has been applied.
 
-Each code piece is called advice. Let's write some code on the 'OnInvoke' advice.
+Each code piece is called advice. Let's write some code on the `OnInvoke` advice.
 
 ```C#
 public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
@@ -71,7 +71,7 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
     }
 }
 ```
-In order for **NCop** to apply StopwatchActionInterceptionAspect as an aspect we need to annotate the 'Code' subroutine with **MethodInterceptionAspectAttribute** attribute.
+In order for **NCop** to apply `StopwatchActionInterceptionAspect` as an aspect we need to annotate the `Code` subroutine with `MethodInterceptionAspectAttribute` attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -87,7 +87,7 @@ public interface IDeveloper
 }
 ```
 
-The last thing that we have to do is create a **CompositeContainer** which will handle two things:<br/><br/>
+The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 ```C#
