@@ -21,8 +21,8 @@ public interface IDeveloper
     void Code();
 }
 ```
-Now IDeveloper can be detected as a composite but it does not have an implementation.<br/>
-Let's create a new type that will implement IDeveloper.
+Now `IDeveloper` can be detected as a composite but it does not have an implementation.<br/>
+Let's create a new type that will implement `IDeveloper`.
 
 ```C#
 public class CSharpDeveloperMixin : IDeveloper
@@ -32,7 +32,7 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-In order for **NCop** to apply the implementation of CSharpDeveloperMixin to IDeveloper, we need 
+In order for **NCop** to apply the implementation of `CSharpDeveloperMixin` to `IDeveloper`, we need 
 to introduce a Mixin.<br/> We do that by annotating the composite with a **MixinsAttribute** attribute 
 that has a specification of CSharpDeveloperMixin as the implementation type.
 ```C#
