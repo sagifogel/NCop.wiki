@@ -87,7 +87,8 @@ By applying the aspect to the method, **NCop** calls the aspect instance which t
 public class StopwatchInterceptionAspect : ActionInterceptionAspect
 {    
     public virtual void OnInvoke(ActionInterceptionArgs args) {
-        developer.Code();
+        ///Will call the developer.Code();
+        args.Proceed();
     }
 } 
 
