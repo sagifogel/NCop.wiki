@@ -6,7 +6,6 @@
 1. Getting Started
     - [Building your first composite (Atom)](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite)
     - [[Adding your first Aspect]]
-    - [[How does it work?]]
 
 2. Documentation
     1. [[Mixins]]
@@ -22,9 +21,10 @@
           - [[Property Aspects]]          
     3. [[Composites]]
 
-3. IoC
+3. [[How does it work?]]
+4. IoC
     1. [[NCop IoC]]
     2. [[Integration with other IoC container]]
    
-4. Future
+5. Future
     1. [[Roadmap]]
