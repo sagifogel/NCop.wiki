@@ -1,12 +1,12 @@
 ###Building a composite<br/>
-In order to create a composite type **NCop** generates proxies at runtime using System.Reflection.Emit namespace.<br/>This results in proxies that are very efficient that require no reflective invocations.<br/>
-**NCop** object composition is done by implementing the [Decorator pattern](http://en.wikipedia.org/wiki/Decorator_pattern)<br/>
+In order to create a composite type **NCop** generates proxies at runtime using `System.Reflection.Emit` namespace.<br/>This results in proxies that are very efficient that require no reflective invocations.<br/>
+**NCop** object composition is done by implementing the [`Decorator pattern`](http://en.wikipedia.org/wiki/Decorator_pattern)<br/>
 ###### Defined by Wikipedia:
 > _In object-oriented programming, the decorator pattern (also known as Wrapper, an alternative naming shared with the Adapter pattern) is a design pattern that allows behavior to be added to an individual object, either statically or dynamically, without affecting the behavior of other objects from the same class._
 
 
-Each proxy can decorate multiple target objects, thus allowing the notion of multiple inheritance ([[Mixins]]).<br/>
-Let's say that the composite will be constructed from IDeveloper and IMusician interfaces.<br/>
+Each proxy can decorate multiple target objects, thus allowing the notion of multiple inheritance ([`Mixins`](https://github.com/sagifogel/NCop/wiki/Mixins)).<br/>
+Let's say that the composite will be constructed from `IDeveloper` and `IMusician` interfaces.<br/>
 ```C#
 public interface IDeveloper
 {
@@ -34,7 +34,7 @@ public class GuitarPlayerMixin : IMusician
     }
 }
 ```
-Order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute:
+Order **NCop** to match between interfaces and implementations using `MixinsAttribute` attribute:
 
 ```C#
 [TransientComposite]
@@ -43,7 +43,7 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
-By applying the mixins attribute to IPerson **NCop** builds at runtime new proxy type that implements IPerson.<br/>The new type will hold two fields in correspondence to the implemented types like the example below.<br/>
+By applying the `Mixins` attribute to `IPerson` **NCop** builds at runtime new proxy type that implements `IPerson`.<br/>The new type will hold two fields in correspondence to the implemented types like the example below.<br/>
 Each method of the proxy will delegate the call to the target method. 
 
 
@@ -69,7 +69,7 @@ public class PersonImpl : IPerson
 ```
 
 ##Applying an aspect<br/>
-**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to intercepts the actual target invocation ([[Aspects]]).<br/>
+**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to intercepts the actual target invocation ([`Aspects`](https://github.com/sagifogel/NCop/wiki/Aspects)).<br/>
 
 ```c#
 [TransientComposite]
