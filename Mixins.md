@@ -10,4 +10,4 @@ Mixins fits well with the concept of composition over inheritance.
 **NCop** allows to construct there types of Mixins
  - [[Mixin as a Composite]]
  - [[Single mixin]]
- - [[Mutliple-mixins]]
+ - [[Mutliple mixins]]
