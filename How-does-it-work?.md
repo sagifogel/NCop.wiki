@@ -69,7 +69,7 @@ public class PersonImpl : IPerson
 ```
 
 ##Applying an aspect<br/>
-**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to add code before and after the actual target invocation ([[Aspects]]).<br/>
+**NCop** delegates each method/property call from the proxy to a target object, thus allowing the possibility to intercepts the actual target invocation ([[Aspects]]).<br/>
 
 ```c#
 [TransientComposite]
