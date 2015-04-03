@@ -31,7 +31,7 @@ public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
 }
 ```
 
-If the `Code` subroutine accepted one parameter of type string then our aspect would derive from `OnActionBoundaryAspect&lt;string&gt`;
+If the `Code` subroutine accepted one parameter of type string then our aspect would derive from `OnActionBoundaryAspect<string>`
 
 ```C#
 using NCop.Mixins.Framework;
