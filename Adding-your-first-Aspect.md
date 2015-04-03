@@ -1,4 +1,4 @@
-Please refer to [[Building your first composite]] If you haven't read it yet.<br/><br/> 
+Please refer to [`Building your first composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) If you haven't read it yet.<br/><br/> 
 Let's say that you need to measure the elapsed time for a method in a specific class.<br/> You'll probably construct a new StopWatch object, call Start method before the code is executed and at the end of the code you'll call the Stop method.<br/>
 ```C#
 public interface IDeveloper
@@ -41,7 +41,7 @@ public class StopwatchInterceptionAspect : ActionInterceptionAspect
 }
 ```
 We need to create a composite type.<br/>
-For this purpose and symplicity we will choose to apply the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) approach by annotating the `IDeveloper` with `TransientCompositeAttribute` attribute.
+For this purpose and symplicity we will choose to apply the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) approach by annotating the `IDeveloper` with `TransientCompositeAttribute` attribute.
 ```c#
 using NCop.Composite.Framework;
 
