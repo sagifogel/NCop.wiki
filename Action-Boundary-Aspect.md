@@ -1,4 +1,4 @@
-Let's apply the aspect on the same type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
+Let's apply the aspect on the same type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -18,7 +18,7 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-We want to apply the aspect on the 'Code' subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from OnActionBoundaryAspect.<br/>
+We want to apply the aspect on the `Code` subroutine (it does not returns a value), therefore we need to create a new aspect that is derived from `OnActionBoundaryAspect`.<br/>
 
 ```C#
 public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
@@ -31,7 +31,7 @@ public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
 }
 ```
 
-If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from OnActionBoundaryAspect&lt;string&gt;
+If the `Code` subroutine accepted one parameter of type string then our aspect would derive from `OnActionBoundaryAspect&lt;string&gt`;
 
 ```C#
 using NCop.Mixins.Framework;
@@ -85,7 +85,7 @@ public class StopwatchMethodBoundaryAspect : OnActionBoundaryAspect
     }
 }
 ```
-In order for **NCop** to apply StopwatchMethodBoundaryAspect as an aspect we need to annotate the 'Code' subroutine with **OnMethodBoundaryAspectAttribute** attribute.
+In order for **NCop** to apply `StopwatchMethodBoundaryAspect` as an aspect we need to annotate the `Code` subroutine with `OnMethodBoundaryAspectAttribute` attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -101,7 +101,7 @@ public interface IDeveloper
 }
 ```
 
-The last thing that we have to do is create a **CompositeContainer** which will handle two things:<br/><br/>
+The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 ```C#
