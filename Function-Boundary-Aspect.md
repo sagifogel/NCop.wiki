@@ -47,7 +47,7 @@ public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
 }
 ```
 
-If the 'Code' function accepted one parameter of type string then our aspect would derive from `OnFunctionBoundaryAspect<string, string>`
+If the `Code` function accepted one parameter of type string then our aspect would derive from `OnFunctionBoundaryAspect<string, string>`
 
 ```C#
 using NCop.Mixins.Framework;
