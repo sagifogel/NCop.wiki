@@ -1,4 +1,4 @@
-Let's change a bit the type that we've created in the [Atom Composite](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
+Let's change a bit the type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
 We will change the method from a subroutine (method that does not returns a value) to a function.
 ```C#
 public interface IDeveloper
@@ -13,7 +13,7 @@ public interface IDeveloper
     string Code();
 }
 ```
-Let's implement the new Mixin.
+Let's implement the new `Mixin`.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -33,8 +33,8 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-We want to apply the aspect on the 'Code' function.<br/>
-The function has a string return value, therefore we need to create a new aspect that is derived from OnFunctionBoundaryAspect&lt;string&gt;.<br/>
+We want to apply the aspect on the `Code` function.<br/>
+The function has a string return value, therefore we need to create a new aspect that is derived from OnFunctionBoundaryAspect<string>`.<br/>
 
 ```C#
 public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
@@ -47,7 +47,7 @@ public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
 }
 ```
 
-If the 'Code' function accepted one parameter of type string then our aspect would derive from OnFunctionBoundaryAspect&lt;string, string&gt;
+If the 'Code' function accepted one parameter of type string then our aspect would derive from `OnFunctionBoundaryAspect<string, string>`
 
 ```C#
 using NCop.Mixins.Framework;
@@ -102,7 +102,7 @@ public class StopwatchMethodBoundaryAspect : OnFunctionBoundaryAspect<string>
     }
 }
 ```
-In order for **NCop** to apply StopwatchMethodBoundaryAspect as an aspect we need to annotate the 'Code' function with **OnMethodBoundaryAspectAttribute** attribute.
+In order for **NCop** to apply `StopwatchMethodBoundaryAspect` as an aspect we need to annotate the `Code` function with `OnMethodBoundaryAspectAttribute` attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -118,7 +118,7 @@ public interface IDeveloper
 }
 ```
 
-The last thing that we have to do is create a **CompositeContainer** which will handle two things:<br/><br/>
+The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 ```C#
