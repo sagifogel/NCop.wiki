@@ -10,7 +10,7 @@ public interface IDeveloper
     void Code();
 }
 ```
-In order for **NCop** to identify this type as a composite we should annotate the type with **TransientCompositeAttribute** attribute.
+In order for **NCop** to identify this type as a composite we should annotate the type with `TransientCompositeAttribute` attribute.
 
 ```C#
 using NCop.Composite.Framework;
@@ -33,8 +33,8 @@ public class CSharpDeveloperMixin : IDeveloper
 }
 ```
 In order for **NCop** to apply the implementation of `CSharpDeveloperMixin` to `IDeveloper`, we need 
-to introduce a Mixin.<br/> We do that by annotating the composite with a **MixinsAttribute** attribute 
-that has a specification of CSharpDeveloperMixin as the implementation type.
+to introduce a Mixin.<br/> We do that by annotating the composite with a `MixinsAttribute` attribute 
+that has a specification of `CSharpDeveloperMixin` as the implementation type.
 ```C#
 using NCop.Mixins.Framework;
 using NCop.Composite.Framework;
@@ -47,7 +47,7 @@ public interface IDeveloper
 }
 ```
 That's all, we've finished creating the composite type.<br/>
-Now we need to create a **CompositeContainer** which will handle two things:<br/><br/>
+Now we need to create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
