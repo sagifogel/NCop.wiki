@@ -3,3 +3,25 @@ Composites are a combination of [Mixins](https://github.com/sagifogel/NCop/wiki/
 In order to create a composite type **NCop** generates proxies at runtime using System.Reflection.Emit namespace.<br/>This results in proxies that are very efficient that require no reflective invocations.<br/>
 
 For a more detailed information on how this process is done please refer to [[How does it work?]].<br/>
+###Composite Lifetime
+After **NCop** is done crafting the composite type it registers the new type in the IoC.<br/>
+Currently **NCop** supports two types of composite lifecycle:
+ * TransientComposite - A new object is created for each logical request.
+```c#
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper : IDisposable
+{
+    void Code();
+}
+
+```
+ * SingletonComposite - Only one composite object instance will be created.
+
+```c#
+[SingletonComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper : IDisposable
+{
+    void Code();
+}
