@@ -19,9 +19,9 @@ public interface IPerson : IDeveloper, IMusician
 }
 ```
 Now we need to define concrete types that will implement each interface.<br/>
-IPerson will serve the role of the composite.<br/>
-We need to define concrete types only for IDeveloper and IMusician, **NCop** will do the rest and craft the 
-IPerson composite.<br/><br/>
+`IPerson` will serve the role of the composite.<br/>
+We need to define concrete types only for `IDeveloper` and `IMusician`, **NCop** will do the rest and craft the 
+`IPerson` composite.<br/><br/>
 Let's define the concrete types.
 ```C#
 public class CSharpDeveloperMixin : IDeveloper
@@ -39,7 +39,7 @@ public class GuitarPlayerMixin : IMusician
 }
 ```
 
-We need to order **NCop** to match between interfaces and implementations using **MixinsAttribute** attribute.<br/>
+We need to order **NCop** to match between interfaces and implementations using `MixinsAttribute` attribute.<br/>
 
 ```C#
 [TransientComposite]
@@ -49,9 +49,9 @@ public interface IPerson : IDeveloper, IMusician
 }
 ```
 That's all, we've finished creating the composite type.<br/>
-Now we need to create a **CompositeContainer** which will handle two things:
+Now we need to create a `CompositeContainer` which will handle two things:
 
-1. Craft the real implementation for IPerson in runtime.
+1. Craft the real implementation for `IPerson` in runtime.
 2. Act as a Dependency Injection Container that will resolve our type.
 
 ```C#
