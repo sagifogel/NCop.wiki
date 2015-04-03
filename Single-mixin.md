@@ -14,8 +14,8 @@ public class CSharpDeveloperMixin : IDeveloper
 }
 ```
 Now we need to define a composite type.<br/>
-IPerson will act as the composite type.<br/>
-In order for **NCop** to identify this type as a composite we should annotate the type with **TransientCompositeAttribute** attribute.
+`IPerson` will act as the composite type.<br/>
+In order for **NCop** to identify this type as a composite we should annotate the type with `TransientCompositeAttribute` attribute.
 ```C#
 [TransientComposite]
 public interface IPerson : IDeveloper
@@ -23,7 +23,7 @@ public interface IPerson : IDeveloper
 }
 ```
 In order for **NCop** to match between interface and implementation we need to annotate the composite type with 
-a **MixinsAttribute** attribute.<br/>
+a `MixinsAttribute` attribute.<br/>
 ```C#
 [TransientComposite]
 [Mixins(typeof(CSharpDeveloperMixin))]
@@ -32,8 +32,8 @@ public interface IPerson : IDeveloper
 }
 ```
 That's all, we've finished creating the composite type.<br/>
-Now we need to create a **CompositeContainer** which will handle two things:<br/><br/>
-1. Craft the real implementation for IPerson in runtime.<br/>
+Now we need to create a `CompositeContainer` which will handle two things:<br/><br/>
+1. Craft the real implementation for `IPerson` in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
 
 ```C#
