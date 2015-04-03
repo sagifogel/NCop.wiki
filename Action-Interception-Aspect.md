@@ -31,7 +31,7 @@ public class StopwatchActionInterceptionAspect : ActionInterceptionAspect
 }
 ```
 
-If the 'Code' subroutine accepted one parameter of type string then our aspect would derive from `ActionInterceptionAspect<string>`
+If the `Code` subroutine accepted one parameter of type string then our aspect would derive from `ActionInterceptionAspect<string>`
 
 ```C#
 using NCop.Mixins.Framework;
