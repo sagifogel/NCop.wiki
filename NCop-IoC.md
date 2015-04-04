@@ -8,6 +8,11 @@ public interface INCopDependencyContainerAdapter : INCopDependencyContainer, INC
 {
 }
 
+public interface INCopRegistry
+{
+    void Register(Type concreteType, Type serviceType, string name = null);
+}
+
 public interface INCopDependencyContainer : INCopDependencyResolver, ICanCreateChildContainer
 {
 }
