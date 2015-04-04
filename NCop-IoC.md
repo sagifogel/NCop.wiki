@@ -1,9 +1,13 @@
 **NCop** IoC is based on [`Funq`](http://funq.codeplex.com/) - which was adopted because of its excellent performance and memory characteristics.<br/> **NCop**'s version of Funq has been enhanced with Expression-based Auto-wiring using the `System.Linq.Expressions` namespace, resulting in a compiled factory per registration, which means no reflective invocations at all.
 
-If you so wish, you can still select to use your favourite IoC by creating an `INCopDependencyContainer` for them. See below for examples of adapters for popular IoC's.
+If you so wish, you can still select to use your favourite IoC by creating an `INCopDependencyContainerAdapter` for them. See below for examples of adapters for popular IoC's.
 
 ##Using another IoC container
 ```c#
+public interface INCopDependencyContainerAdapter : INCopDependencyContainer, INCopRegistry
+{
+}
+
 public interface INCopDependencyContainer : INCopDependencyResolver, ICanCreateChildContainer
 {
 }
