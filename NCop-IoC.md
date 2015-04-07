@@ -41,7 +41,7 @@ public class StructureMapAdapter : INCopDependencyContainerAdapter
         container = ObjectFactory.Container;
     }
 
-    private StructureMapAdapter(IContainer container) {
+    public StructureMapAdapter(IContainer container) {
         this.container = container;
     }
 
