@@ -73,17 +73,11 @@ public class StructureMapAdapter : INCopDependencyContainerAdapter
 
     public void Register(Type concreteType, Type serviceType, string name = null) {
         container.Configure(x => {
-            var ctor = concreteType.GetConstructors()[0];
-            var @params = ctor.GetParameters();
             var use = x.For(serviceType)
                        .Use(concreteType);
 
             if (!string.IsNullOrEmpty(name)) {
                 use.Named(name);
-            }
-
-            foreach (var item in @params) {
-                use.CtorDependency<object>(item.Name);
             }
         });
     }
