@@ -53,10 +53,7 @@ public class PersonImpl : IPerson
     private IMusician musician = null;
     private IDeveloper developer = null;
     
-    public PersonImpl() {
-        musician = new GuitarPlayerMixin();
-        developer = new CSharpDeveloperMixin();
-    }
+    public PersonImpl(IDeveloper developer, IMusician musician)
      
     public void Code() {
         developer.Code(); 
