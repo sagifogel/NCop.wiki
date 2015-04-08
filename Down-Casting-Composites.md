@@ -53,7 +53,7 @@ public class CSharpDeveloperMixin : IDeveloper
 }
 ```
 Now you need to order **NCop** to down cast `ICSharpDeveloper` and `IJavaScriptDeveloper ` to `IDeveloper`
-by applying the `As` parameter to the `TransientCompositeAttribute`attribute.
+by applying the **As** parameter to the `TransientCompositeAttribute`attribute.
 
 ```c#
 [Mixins(typeof(JavaScriptDeveloperMixin))]
