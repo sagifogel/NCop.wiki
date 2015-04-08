@@ -20,7 +20,7 @@ public class PersonImpl : IPerson
     }
 }
 ```
-**NCop** will register a new entry in the [IoC container] for the interface and the implementation (Proxy)<br/>
+**NCop** will register a new entry in the [IoC container] for the interface and the implementation (Proxy)
 `IPerson -> PersonImpl`, But also 
 for each mixin and implementation<br/> `IDeveloper -> CSharpDeveloperMixin` and `IMusician -> GuitarPlayerMixin`<br/>.
 In order to register different implementations for the same interface you need to order **NCop** to register a **named entry**.
