@@ -51,4 +51,4 @@ public class PersonImpl : IPerson
 }
 ```
   
-For each mixin/implementation **NCop** will register new entry in the [[IoC]].
+For each mixin/implementation **NCop** will register new entry in the [[NCop IoC]].
