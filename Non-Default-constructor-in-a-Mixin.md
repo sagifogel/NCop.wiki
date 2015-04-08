@@ -1,0 +1,1 @@
+Non Default constructor in a Mixin
