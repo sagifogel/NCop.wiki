@@ -52,9 +52,9 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-Now you need to order **NCop** to do two things:
+Now you need to order **NCop** to do two things:<br/>
 1. Down cast `ICSharpDeveloper` and `IJavaScriptDeveloper ` to `IDeveloper`
-by applying the **As** parameter to the `TransientCompositeAttribute`attribute.
+by applying the **As** parameter to the `TransientCompositeAttribute`attribute.<br/>
 2. Name each of the composites by applying the `NamedAttribute` attribute.
 
 ```c#
