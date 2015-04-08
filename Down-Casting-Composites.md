@@ -58,6 +58,7 @@ by applying the **As** parameter to the `TransientCompositeAttribute`attribute.<
 2. Name each of the composites by applying the `NamedAttribute` attribute.
 
 ```c#
+[Named("JavaScript")]
 [Mixins(typeof(JavaScriptDeveloperMixin))]
 [TransientComposite(As = typeof(IDeveloper))]
 public interface IJavaScriptDeveloper : IDeveloper
@@ -84,6 +85,66 @@ class Program
         developer.Code();
         developer = container.ResolveNamed<IDeveloper>("JavaScript");
         developer.Code();
+    }
+}
+```
+The expected output should be:<br/>
+"C# coding"<br/>
+"JavaScript coding"<br/>
+Your end result of the code should be similar to this:
+```c#
+using System;
+using NCop.Composite.Framework;
+using NCop.Mixins.Framework;
+
+namespace NCop.Samples
+{
+    public interface IDeveloper
+    {
+        void Code();
+    }
+
+    [Named("JavaScriptDeveloperMixin")]
+    public class JavaScriptDeveloperMixin : IDeveloper
+    {
+        public void Code() {
+            Console.WriteLine("JavaScript coding");
+        }
+    }
+
+    public class CSharpDeveloperMixin : IDeveloper
+    {
+        public void Code() {
+            Console.WriteLine("C# coding");
+        }
+    }
+
+    [Named("JavaScript")]
+    [Mixins(typeof(JavaScriptDeveloperMixin))]
+    [TransientComposite(As = typeof(IDeveloper))]
+    public interface IJavaScriptDeveloper : IDeveloper
+    {
+    }
+
+    [Named("C#")]
+    [Mixins(typeof(CSharpDeveloperMixin))]
+    [TransientComposite(As = typeof(IDeveloper))]
+    public interface ICSharpDeveloper : IDeveloper
+    {
+    }
+
+    class Program
+    {
+        static void Main(string[] args) {
+            IDeveloper developer = null;
+            var container = new CompositeContainer();
+
+            container.Configure();
+            developer = container.ResolveNamed<IDeveloper>("C#");
+            developer.Code();
+            developer = container.ResolveNamed<IDeveloper>("JavaScript");
+            developer.Code();
+        }
     }
 }
 ```
