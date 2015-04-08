@@ -52,25 +52,12 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-Now you need to order **NCop** to down cast `ICSharpDeveloper` and `IJavaScriptDeveloper ` to `IDeveloper`
+Now you need to order **NCop** to do two things:
+1. Down cast `ICSharpDeveloper` and `IJavaScriptDeveloper ` to `IDeveloper`
 by applying the **As** parameter to the `TransientCompositeAttribute`attribute.
+2. Name each of the composites by applying the `NamedAttribute` attribute.
 
 ```c#
-[Mixins(typeof(JavaScriptDeveloperMixin))]
-[TransientComposite(As = typeof(IDeveloper))]
-public interface IJavaScriptDeveloper : IDeveloper
-{
-}
-
-[Mixins(typeof(CSharpDeveloperMixin))]
-[TransientComposite(As = typeof(IDeveloper))]
-public interface ICSharpDeveloper : IDeveloper
-{
-}
-```
-The last thing that you need to do is name each of the composites.
-```c#
-[Named("JavaScript")]
 [Mixins(typeof(JavaScriptDeveloperMixin))]
 [TransientComposite(As = typeof(IDeveloper))]
 public interface IJavaScriptDeveloper : IDeveloper
