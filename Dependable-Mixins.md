@@ -114,6 +114,10 @@ smContainer.Configure(x => {
 ```
 The end result of the IPerson resolution would be:
 ```c#
+using System;
+using StructureMap;
+using NCop.Composite.Framework;
+
 class Program
 {
     static void Main(string[] args) {
