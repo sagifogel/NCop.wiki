@@ -71,13 +71,6 @@ using System;
 
 namespace NCop.Samples
 {
-    public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
-    {
-        public string Code() {
-            return new CSharpLanguage().Name;
-        }
-    }
-
     public interface IDeveloper<T>
     {
         string Code();
@@ -94,6 +87,13 @@ namespace NCop.Samples
             get {
                 return "C# coding";
             }
+        }
+    }
+    
+    public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
+    {
+        public string Code() {
+            return new CSharpLanguage().Name;
         }
     }
 
