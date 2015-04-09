@@ -8,4 +8,5 @@ For a more detailed information on how this process is done please refer to [`Ho
  - [[Down casting composites]]
  - [[Disposing composites]]
  - [[Dependable mixins]]
+ - [[Generic composites]]
  - [[Covariant composites]]
