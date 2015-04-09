@@ -95,9 +95,8 @@ class Program
 {
     static void Main(string[] args) {
         IDeveloper developer = null;
-        var smContainer = ObjectFactory.Container;
         var container = new CompositeContainer(new CompositeRuntimeSettings {
-            DependencyContainerAdapter = new StructureMapAdapter(smContainer)
+            DependencyContainerAdapter = new StructureMapAdapter()
         });
 
         container.Configure();
