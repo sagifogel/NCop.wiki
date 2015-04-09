@@ -13,7 +13,7 @@ public class PersonProxyImpl : IPerson
     private readonly IMusician musician = null;
     private readonly IDeveloper developer = null;
 
-    public PersonImpl(IDeveloper developer, IMusician musician)
+    public PersonProxyImpl (IDeveloper developer, IMusician musician)
     {
         this.musician = musician;
         this.developer = developer;
