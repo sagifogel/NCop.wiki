@@ -11,4 +11,4 @@ Mixins fits well with the concept of composition over inheritance.
  - [[Mixin as a composite]]
  - [[Single mixin]]
  - [[Mutliple mixins]]
- - [[Splitting mixins annotations]]
+ - [[Mixin annotations options]]
