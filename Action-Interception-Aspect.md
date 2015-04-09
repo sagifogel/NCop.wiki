@@ -86,7 +86,16 @@ public interface IDeveloper
     void Code();
 }
 ```
-
+An aspect can be placed also on the Mixin's subroutine.
+```c#
+public class CSharpDeveloperMixin : IDeveloper
+{
+    [MethodInterceptionAspect(typeof(StopwatchActionInterceptionAspect))]
+    public void Code() {
+        Console.WriteLine("C# coding");
+    }
+}
+```
 The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
