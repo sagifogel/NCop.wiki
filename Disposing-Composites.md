@@ -1,5 +1,6 @@
 After **NCop** crafts a new proxy, it will register a new entry in the [IoC container](https://github.com/sagifogel/NCop/wiki/NCop-IoC).<br/>
-This entry would not be owned by the container, meaning that releasing the object would not be a responsibility of the container.<br/>
+This entry would not be owned by the container, meaning that releasing the object would not be a responsibility of the container.<br/><br/>
+If you would like to release an object within the container you'll have to do the following tasks:<br/>
 Let's apply the operation on the same type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
 ```c#
 [TransientComposite]
@@ -16,7 +17,6 @@ public class CSharpDeveloperMixin : IDeveloper
     }
 }
 ```
-If you would like to release an object within the container then you'll have to do the following tasks:<br/><br/>
 * Implement the `IDisposable` interface.<br/>
 ```c#
 [TransientComposite]
