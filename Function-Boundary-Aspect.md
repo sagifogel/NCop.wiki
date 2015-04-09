@@ -117,7 +117,7 @@ public interface IDeveloper
     string Code();
 }
 ```
-An Aspect can be placed also on the Mixin's function.
+An aspect can be placed also on the Mixin's function.
 ```C#
 public class CSharpDeveloperMixin : IDeveloper
 {
