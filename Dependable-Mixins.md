@@ -105,7 +105,7 @@ var container = new CompositeContainer(new CompositeRuntimeSettings {
     DependencyContainerAdapter = new StructureMapAdapter(smContainer)
 });
 ```
-* Register the object graph properly using your container.
+* Register the object graph properly using your container:
 ```c#
 smContainer.Configure(x => {
     x.For<IDeveloper>().Use<CSharpDeveloperMixin>();
