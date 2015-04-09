@@ -20,7 +20,7 @@ public class PersonProxyImpl : IPerson
     }
 }
 ```
-**NCop** will register a new entry in the [IoC container] for the interface and the implementation
+**NCop** will register a new entry in the [IoC container](https://github.com/sagifogel/NCop/wiki/NCop-IoC) for the interface and the implementation
 `IPerson -> PersonImpl`, But also 
 for each mixin and implementation.<br/> 
 `IDeveloper -> CSharpDeveloperMixin` and `IMusician -> GuitarPlayerMixin`.<br/>
