@@ -83,3 +83,26 @@ public class StructureMapAdapter : INCopDependencyContainerAdapter
     }
 }
 ```
+In order to order **NCop** to use `StructureMap` as the IoC container you will have to create `CompositeRuntimeSettings` and set its `DependencyContainerAdapter` property to the `StructureMapAdapter` instance:
+```c#
+using System;
+using NCop.Composite.Framework;
+using NCop.Composite.Runtime;
+using NCop.Mixins.Framework;
+using StructureMap;
+
+class Program
+{
+    static void Main(string[] args) {
+        IDeveloper developer = null;
+        var smContainer = ObjectFactory.Container;
+        var container = new CompositeContainer(new CompositeRuntimeSettings {
+            DependencyContainerAdapter = new StructureMapAdapter(smContainer)
+        });
+
+        container.Configure();
+        developer = container.Resolve<IDeveloper>();
+        developer.Code();
+    }
+}
+```
