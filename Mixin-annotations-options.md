@@ -64,7 +64,7 @@ public interface IPerson : IDeveloper, IMusician
 {
 }
 ```
- splitting the annotations
+* Splitting the annotations
 ```c#
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
