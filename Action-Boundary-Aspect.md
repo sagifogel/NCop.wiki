@@ -99,7 +99,7 @@ public interface IDeveloper
     void Code();
 }
 ```
-An Aspect can be placed also on the Mixin's subroutine.
+An aspect can be placed also on the Mixin's subroutine.
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
