@@ -7,5 +7,5 @@ For a more detailed information on how this process is done please refer to [`Ho
  - [[Composites lifetime]]
  - [[Down casting composites]]
  - [[Disposing composites]]
- - [[Dependable nixins]]
+ - [[Dependable mixins]]
  - [[Covariant composites]]
