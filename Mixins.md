@@ -8,6 +8,6 @@ Mixins exists in .NET in the form of object oriented interfaces implementation.
 Mixins fits well with the concept of composition over inheritance.
 
 **NCop** allows to construct there types of Mixins
- - [[Mixin as a Composite]]
+ - [[Mixin as a composite]]
  - [[Single mixin]]
  - [[Mutliple mixins]]
