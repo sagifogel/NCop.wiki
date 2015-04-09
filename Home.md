@@ -20,6 +20,11 @@
              - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
           - [[Property Aspects]]          
     3. [[Composites]]
+        - [[Composites Lifetime]]
+        - [[Down Casting Composites]]
+        - [[Disposing Composites]]
+        - [[Dependable Mixins]]
+        - [[Covariant Composites]]
 
 3. [[How does it work?]]
 4. IoC
