@@ -105,7 +105,6 @@ namespace NCop.Samples
         void Code();
     }
 
-    [Named("JavaScriptDeveloperMixin")]
     public class JavaScriptDeveloperMixin : IDeveloper
     {
         public void Code() {
