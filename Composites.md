@@ -7,5 +7,5 @@ For a more detailed information on how this process is done please refer to [`Ho
  - [[Composites Lifetime]]
  - [[Down Casting Composites]]
  - [[Disposing Composites]]
- - [[Non Default constructor in a Mixin]]
+ - [[Dependable Mixins]]
  - [[Covariant Composites]]
