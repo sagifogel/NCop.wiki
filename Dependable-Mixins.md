@@ -138,7 +138,7 @@ class Program
     }
 }
 ```
-* Annotate the complex object graph `(CSharpDeveloperMixin)` with a `IgnoreRegistrationAttribute` attribute.
+* Annotate the complex object graph `(CSharpDeveloperMixin)` with a `IgnoreRegistrationAttribute` attribute, thus removing the registration responsibility to the actual IoC Container:
 ```c#
 [IgnoreRegistration]
 public class CSharpDeveloperMixin : IDeveloper
