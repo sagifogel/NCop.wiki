@@ -8,7 +8,7 @@ public interface IPerson : IDeveloper, IMusician
 }
 
 /// Proxy
-public class PersonImpl : IPerson
+public class PersonProxyImpl : IPerson
 {
     private readonly IMusician musician = null;
     private readonly IDeveloper developer = null;
