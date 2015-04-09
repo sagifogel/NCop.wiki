@@ -48,7 +48,22 @@ var musician = container.Resolve<IMusician>();
 var developer = container.Resolve<IDeveloper>();
 var person = container.Resolve<IPerson>(developer, musician);
 ```
-By choosing the injection pattern and not creating a direct instantiation of the mixin within the composite, **NCop** supports the  possibility to register complex object graphs for each mixin.<br/>
+By choosing the injection pattern and not creating a direct instantiation of the mixin within the composite like this:
+```c#
+/// Proxy
+public class PersonProxyImpl : IPerson
+{
+    private readonly IMusician musician = null;
+    private readonly IDeveloper developer = null;
+
+    public PersonProxyImpl()
+    {
+        this.developer = new GuitarPlayerMixin();
+        this.musician = new CSharpDeveloperMixin();        
+    }
+}
+```
+**NCop** supports the  possibility to register complex object graphs for each mixin.<br/>
 
 Lets say that the CSharpDeveloperMixin is dependent upon other type.
 ```c#
@@ -80,7 +95,7 @@ public class CSharpDeveloperMixin : IDeveloper
 }
 ```
 
-Current version of **NCop** does not supports registration of complex object graphs,<br/>however you will be able to overcome it by doing couple of things:<br/>
+Current version of **NCop** does not supports registration of complex object graphs, however you will be able to overcome it by doing couple of things:<br/>
 * Instantiate new `INCopDependencyContainerAdapter` implemented by an adapter to your favorite IoC Container.
 ```c#
 var smContainer = ObjectFactory.Container;
