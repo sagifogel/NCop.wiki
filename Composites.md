@@ -4,8 +4,8 @@ In order to create a composite type **NCop** generates proxies at runtime using 
 
 For a more detailed information on how this process is done please refer to [`How does it work?`](https://github.com/sagifogel/NCop/wiki/How-does-it-work%3F).<br/>
 ###Advanced Topics
- - [[Composites Lifetime]]
- - [[Down Casting Composites]]
- - [[Disposing Composites]]
- - [[Dependable Mixins]]
- - [[Covariant Composites]]
+ - [[Composites lifetime]]
+ - [[Down casting composites]]
+ - [[Disposing composites]]
+ - [[Dependable nixins]]
+ - [[Covariant composites]]
