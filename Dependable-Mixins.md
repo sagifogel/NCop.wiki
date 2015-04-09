@@ -34,4 +34,4 @@ var musician = container.Resolve<IMusician>();
 var developer = container.Resolve<IDeveloper>();
 var person = container.Resolve<IPerson>(developer, musician);
 ```
-By choosing the injection pattern and not creating a direct instantiation of the mixin within the composite, <br/> **NCop** supports the  possibility to register complex object graphs for each mixin.
+By choosing the injection pattern and not creating a direct instantiation of the mixin within the composite, **NCop** supports the  possibility to register complex object graphs for each mixin.
