@@ -1,7 +1,7 @@
-**NCop** allows to create composites that inherit from generic types.<br/>
-Lets create a `ICSharpDeveloper` that implements a generic `IDeveloper<T>`.
+**NCop** allows to create composites that inherit from generic co-variant types.<br/>
+Lets create a `ICSharpDeveloper` that implements a generic `ICovariantDeveloper<out T>`.
 ```c#
-public interface IDeveloper<T>
+public interface ICovariantDeveloper<out T>
 {
     string Code();
 }
@@ -20,23 +20,25 @@ public class CSharpLanguage : CILLanguage
     }
 }
 
-public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
+public interface ICSharpDeveloper : ICovariantDeveloper<CILLanguage>
 {
 }
 ```
-Now we can create a mixin that implements IDeveloper<CSharpLanguage> and annotate the `ICSharpDeveloper` to create the composite.
+Now we can create a mixin that implements ICovariantDeveloper<CILLanguage> and annotate the `ICSharpDeveloper` to create the composite.
 ```C#
 
-public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
+public class GenericCovariantDeveloper<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
 {
+    private readonly T langugae = new T();
+
     public string Code() {
-        return new CSharpLanguage().Name;
+        return langugae.Name;
     }
 }
 
 [TransientComposite]
-[Mixins(typeof(GenericCSharpDeveloperImpl))]
-public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
+[Mixins(typeof(GenericCovariantDeveloper<CSharpLanguage>))]
+public interface ICSharpDeveloper : ICovariantDeveloper<CILLanguage>
 {
 }
 ```
@@ -71,7 +73,16 @@ using System;
 
 namespace NCop.Samples
 {
-    public interface IDeveloper<T>
+    public class GenericCovariantDeveloper<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
+    {
+        private readonly T langugae = new T();
+
+        public string Code() {
+            return langugae.Name;
+        }
+    }
+
+    public interface ICovariantDeveloper<out T>
     {
         string Code();
     }
@@ -89,17 +100,10 @@ namespace NCop.Samples
             }
         }
     }
-    
-    public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
-    {
-        public string Code() {
-            return new CSharpLanguage().Name;
-        }
-    }
 
     [TransientComposite]
-    [Mixins(typeof(GenericCSharpDeveloperImpl))]
-    public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
+    [Mixins(typeof(GenericCovariantDeveloper<CSharpLanguage>))]
+    public interface ICSharpDeveloper : ICovariantDeveloper<CSharpLanguage>
     {
     }
 
