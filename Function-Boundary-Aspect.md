@@ -117,7 +117,16 @@ public interface IDeveloper
     string Code();
 }
 ```
-
+An Aspect can be placed also on the Mixin's function.
+```C#
+public class CSharpDeveloperMixin : IDeveloper
+{
+    [OnMethodBoundaryAspect(typeof(StopwatchMethodBoundaryAspect))]
+    public string Code() {
+        return "C# coding";
+    }
+}
+```
 The last thing that we have to do is create a `CompositeContainer` which will handle two things:<br/><br/>
 1. Craft the real implementation in runtime.<br/>
 2. Act as a Dependency Injection Container that will resolve our type.<br/>
