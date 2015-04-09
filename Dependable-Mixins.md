@@ -1,12 +1,6 @@
 
 When **NCop** crafts the proxy object it builds it with a specific constructor which accepts all mixin types.
 ```c#
-[TransientComposite]
-[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
-public interface IPerson : IDeveloper, IMusician
-{
-}
-
 public class CSharpDeveloperMixin : IDeveloper
 {
     public void Code() {
@@ -19,6 +13,12 @@ public class GuitarPlayerMixin : IMusician
     public void Play() {
         Console.WriteLine("I am playing C# accord with Fender Telecaster");
     }
+}
+
+[TransientComposite]
+[Mixins(typeof(CSharpDeveloperMixin), typeof(GuitarPlayerMixin))]
+public interface IPerson : IDeveloper, IMusician
+{
 }
 
 /// Proxy
