@@ -24,7 +24,7 @@ public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
 {
 }
 ```
-Now we can create a mixin that implements IDeveloper<CSharpLanguage> and annotate the `ICSharpDeveloper` to create the composite.
+Now we can create a mixin that implements `IDeveloper<CSharpLanguage>` and annotate the `ICSharpDeveloper` to create the composite.
 ```C#
 
 public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
