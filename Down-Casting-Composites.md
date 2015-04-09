@@ -24,7 +24,7 @@ public class PersonProxyImpl : IPerson
 `IPerson -> PersonImpl`, But also 
 for each mixin and implementation.<br/> 
 `IDeveloper -> CSharpDeveloperMixin` and `IMusician -> GuitarPlayerMixin`.<br/>
-In order to register different implementations for the same interface you need to order **NCop** to register a **named entry**.<br/>
+In order to register different implementations for the same interface you will need to order **NCop** to register a **named entry**.<br/>
 Lets say that we want to create two different composites for `IDeveloper`.
 ```c#
 [TransientComposite]
