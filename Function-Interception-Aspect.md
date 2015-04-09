@@ -107,8 +107,8 @@ An aspect can be placed also on the Mixin's function.
 public class CSharpDeveloperMixin : IDeveloper
 {
     [OnMethodBoundaryAspect(typeof(StopwatchFunctionInterceptionAspect))]
-    public void Code() {
-        Console.WriteLine("C# coding");
+    public string Code() {
+        return "C# coding";
     }
 }
 ```
