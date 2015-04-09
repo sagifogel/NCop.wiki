@@ -13,18 +13,18 @@
           - [[Single mixin]]
           - [[Mutliple mixins]]
     2. [[Aspects]]
-          - [[Method Aspects]]
-             - [Boundary Aspect](https://github.com/sagifogel/NCop/wiki/OnMethodBoundaryAspect)
-                 - [[Action Boundary Aspect]]
-                 - [[Function Boundary Aspect]]
-             - [Interception Aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
-          - [[Property Aspects]]          
+          - [[Method aspects]]
+             - [Boundary aspect](https://github.com/sagifogel/NCop/wiki/OnMethodBoundaryAspect)
+                 - [[Action boundary aspect]]
+                 - [[Function boundary aspect]]
+             - [Interception aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
+          - [[Property aspects]]          
     3. [[Composites]]
-        - [[Composites Lifetime]]
-        - [[Down Casting Composites]]
-        - [[Disposing Composites]]
-        - [[Dependable Mixins]]
-        - [[Covariant Composites]]
+        - [[Composites lifetime]]
+        - [[Down casting composites]]
+        - [[Disposing composites]]
+        - [[Dependable mixins]]
+        - [[Covariant composites]]
 
 3. [[How does it work?]]
 4. IoC
