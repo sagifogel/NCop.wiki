@@ -63,7 +63,7 @@ public class CSharpDeveloperMixin : IDeveloper
 public interface IPerson : IDeveloper, IMusician
 {
 }
-```*
+```
  splitting the annotations
 ```c#
 [Mixins(typeof(CSharpDeveloperMixin))]
