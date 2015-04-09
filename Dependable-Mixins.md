@@ -98,6 +98,8 @@ public class CSharpDeveloperMixin : IDeveloper
 Current version of **NCop** does not supports registration of complex object graphs, however you will be able to overcome it by doing couple of things:<br/>
 * Instantiate new `INCopDependencyContainerAdapter` implemented by an adapter to your favorite IoC Container.
 ```c#
+using StructureMap;
+
 var smContainer = ObjectFactory.Container;
 var container = new CompositeContainer(new CompositeRuntimeSettings {
     DependencyContainerAdapter = new StructureMapAdapter(smContainer)
