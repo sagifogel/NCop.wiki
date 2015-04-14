@@ -22,3 +22,35 @@ public interface IDeveloper : IDisposable
     void Code();
 }
 ```
+`Per Thread` - Only one composite object instance will be created on a per-thread basis.
+```c#
+[PerThreadComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper : IDisposable
+{
+    void Code();
+}
+
+```
+
+`Per HTTP request` - A new object is created for each HTTP request.
+
+```c#
+[PerHTTPRequestComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper : IDisposable
+{
+    void Code();
+}
+```
+
+`Per Hybrid request` - `PerHTTPRequestComposite` or `PerThreadComposite` (depends on the context).
+
+```c#
+[PerHybridRequestComposite]
+[Mixins(typeof(CSharpDeveloperMixin))]
+public interface IDeveloper : IDisposable
+{
+    void Code();
+}
+```
