@@ -33,10 +33,10 @@ public interface IDeveloper : IDisposable
 
 ```
 
-`Per HTTP request` - A new object is created for each HTTP request.
-
+`Per http request` - A new object is created for each HTTP request.
+(Will throw a LifetimeStragtegyException in case HttpContext.Current is null)
 ```c#
-[PerHTTPRequestComposite]
+[PerHttpRequestComposite]
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper : IDisposable
 {
@@ -44,7 +44,7 @@ public interface IDeveloper : IDisposable
 }
 ```
 
-`Per Hybrid request` - `PerHTTPRequestComposite` or `PerThreadComposite` (depends on the context).
+`Per Hybrid request` - `PerHttpRequestComposite` or `PerThreadComposite`<br/> (depends on the context).
 
 ```c#
 [PerHybridRequestComposite]
