@@ -44,7 +44,7 @@ public interface IDeveloper : IDisposable
 }
 ```
 
-`Per Hybrid request` - `PerHttpRequestComposite` or `PerThreadComposite`<br/> (depends on the context).
+`Per hybrid request` - `PerHttpRequestComposite` or `PerThreadComposite`<br/> (depends on the context).
 
 ```c#
 [PerHybridRequestComposite]
