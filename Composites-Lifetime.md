@@ -33,7 +33,7 @@ public interface IDeveloper : IDisposable
 
 ```
 
-`Per http request` - A new object is created for each HTTP request.
+`Per http request` - A new object is created for each HTTP request.<br/>
 (Will throw a LifetimeStragtegyException in case HttpContext.Current is null)
 ```c#
 [PerHttpRequestComposite]
