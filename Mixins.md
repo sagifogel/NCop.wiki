@@ -11,4 +11,5 @@ Mixins fits well with the concept of composition over inheritance.
  - [[Mixin as a composite]]
  - [[Single mixin]]
  - [[Mutliple mixins]]
- - [[Mixin annotations options]]
+
+**NCop** allows to use the `MixinsAttribute` in several different ways - [[Mixin annotations options]]
