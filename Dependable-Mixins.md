@@ -48,7 +48,7 @@ var musician = container.Resolve<IMusician>();
 var developer = container.Resolve<IDeveloper>();
 var person = container.Resolve<IPerson>(developer, musician);
 ```
-By choosing the injection pattern and not creating a direct instantiation of the mixin within the composite like this:
+By choosing the injection pattern and **not** creating a direct instantiation of the mixin within the composite like this:
 ```c#
 /// Proxy
 public class PersonProxyImpl : IPerson
