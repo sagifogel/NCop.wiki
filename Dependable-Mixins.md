@@ -27,10 +27,9 @@ public class PersonProxyImpl : IPerson
     private readonly IMusician musician = null;
     private readonly IDeveloper developer = null;
 
-    public PersonProxyImpl(IDeveloper developer, IMusician musician)
-    {
-        this.musician = musician;
-        this.developer = developer;
+    public PersonProxyImpl() {
+        this.developer = new GuitarPlayerMixin();
+        this.musician = new CSharpDeveloperMixin();
     }
 }
 ```
