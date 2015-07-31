@@ -1,4 +1,4 @@
-**NCop** allows to create composites that inherit from generic types.<br/>
+**NCop** allows to create composites that implement generic types.<br/>
 Lets create a `ICSharpDeveloper` that implements a generic `IDeveloper<T>`.
 ```c#
 public interface IDeveloper<T>
