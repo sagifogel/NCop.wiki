@@ -28,8 +28,8 @@ public class PersonProxyImpl : IPerson
     private readonly IDeveloper developer = null;
 
     public PersonProxyImpl() {
-        this.developer = new GuitarPlayerMixin();
-        this.musician = new CSharpDeveloperMixin();
+        this.musician = new GuitarPlayerMixin();
+        this.developer = new CSharpDeveloperMixin();
     }
 }
 ```
@@ -56,8 +56,8 @@ public class PersonProxyImpl : IPerson
     private readonly IDeveloper developer = null;
 
     public PersonProxyImpl() {
-        this.developer = new GuitarPlayerMixin();
-        this.musician = new CSharpDeveloperMixin();
+        this.musician = new GuitarPlayerMixin();
+        this.developer = new CSharpDeveloperMixin();
     }
 }
 ```
