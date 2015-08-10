@@ -29,7 +29,7 @@ public class CSharpDeveloperMixin : IDeveloper
 ```
 We want to apply the aspect on the `OnCodeCompleted` event therefore we need to create a new aspect that is derived from `EventActionInterceptionAspect`.<br/>
 
-When you derive from a property interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
+When you derive from an event interception aspect you'll get the option to insert pieces of code in several points in the program (a.k.a join points):<br/>
 
 1. OnAddHandler - Called when a new delegate is added to this event.
 2. OnInvokeHandler - Called when the event to which the current aspect is applied is fired.
@@ -38,7 +38,7 @@ When you derive from a property interception aspect you'll get the option to ins
 Each code piece is called advice. Let's write some code on each advice.
 
 ```C#
-public class SimpleEventActionInterceptionAspect : EventActionInterceptionAspect
+public class SimpleEventInterceptionAspect : EventActionInterceptionAspect
 {
     public override void OnAddHandler(EventActionInterceptionArgs args) {
         Console.WriteLine("OnAddHandler");
@@ -56,7 +56,7 @@ public class SimpleEventActionInterceptionAspect : EventActionInterceptionAspect
     }
 }
 ```
-In order for **NCop** to apply `SimpleEventActionInterceptionAspect` as an aspect we need to annotate the `OnCodeCompleted` event with `EventInterceptionAspectAttribute` attribute.
+In order for **NCop** to apply `SimpleEventInterceptionAspect` as an aspect we need to annotate the `OnCodeCompleted` event with `EventInterceptionAspectAttribute` attribute.
 
 ```C#
 using NCop.Mixins.Framework;
@@ -67,7 +67,7 @@ using NCop.Aspects.Framework;
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    [EventInterceptionAspect(typeof(SimpleEventActionInterceptionAspect))]
+    [EventInterceptionAspect(typeof(SimpleEventInterceptionAspect))]
     event Action OnCodeCompleted;
 
     void Code();
@@ -77,7 +77,7 @@ An aspect can be placed also on the Mixin's property.
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
-    [EventInterceptionAspect(typeof(SimpleEventActionInterceptionAspect))]
+    [EventInterceptionAspect(typeof(SimpleEventInterceptionAspect))]
     public event Action OnCodeCompleted;
  
     public void Code() {
@@ -120,7 +120,7 @@ The expected output should be:<br/>
  "C# coding"<br>
  "OnInvokeHandler"<br>
  "Code Completed"<br>
- "OnRemoveHandler
+ "OnRemoveHandler<br>
 Your end result of the code should be similar to this:
 
 ```C#
@@ -135,7 +135,7 @@ namespace NCop.Samples
     [Mixins(typeof(CSharpDeveloperMixin))]
     public interface IDeveloper
     {
-        [EventInterceptionAspect(typeof(SimpleEventActionInterceptionAspect))]
+        [EventInterceptionAspect(typeof(SimpleEventInterceptionAspect))]
         event Action OnCodeCompleted;
 
         void Code();
@@ -156,7 +156,7 @@ namespace NCop.Samples
         }
     }
 
-    public class SimpleEventActionInterceptionAspect : EventActionInterceptionAspect
+    public class SimpleEventInterceptionAspect : EventActionInterceptionAspect
     {
         public override void OnAddHandler(EventActionInterceptionArgs args) {
             Console.WriteLine("OnAddHandler");
