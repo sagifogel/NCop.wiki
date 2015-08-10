@@ -5,7 +5,7 @@ You need to create a class that derives from one of these types:<br/>
 * [`FunctionInterceptionAspect`](https://github.com/sagifogel/NCop/wiki/Function-Interception-Aspect)
 <br/>
 
-**NCop** differentiates between functions and subroutines the same way as the .NET delegates (`System.Func<T>, System.Action`).<br/>
+**NCop** differentiates between functions and subroutines the same way as the .NET delegates (`System.Func<T>, System.Action`).<br/><br/>
 If you want to create an aspect for a subroutine (method that returns void in C# or Sub in VB) you will need to derive from `ActionInterceptionAspect` and to derive from `FunctionInterceptionAspect` for a function.
 
 **NCop** supports methods that has up until 8 parameters:<br/>
