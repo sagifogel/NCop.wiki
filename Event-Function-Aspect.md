@@ -74,7 +74,7 @@ public interface IDeveloper
     string Code();
 }
 ```
-An aspect can be placed also on the Mixin's property.
+An aspect can be placed also on the Mixin's event.
 ```c#
 public class CSharpDeveloperMixin : IDeveloper
 {
