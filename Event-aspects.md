@@ -1,5 +1,5 @@
 An Aspect that, when applied on an event, intercepts invocations of its Add, Remove and the actual invocation.<br/>
-In order to apply an aspect an event the first thing you need to do is write the aspect itself.<br/>
+In order to apply an aspect for an event the first thing you need to do is write the aspect itself.<br/>
 You need to create a class that derives from one of these types:<br/>
 * [`EventActionInterceptionAspect`](https://github.com/sagifogel/NCop/wiki/Event-Action-Aspect)
 * [`EventFunctionInterceptionAspect`](https://github.com/sagifogel/NCop/wiki/Event-Function-Aspect)
