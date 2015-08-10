@@ -6,3 +6,4 @@ Aspects aims to increase modularity by allowing the separation of cross-cutting 
 **NCop** supports two types of aspects:
  - [[Method aspects]]
  - [[Property aspects]]
+ - [[Events aspects]]
