@@ -18,7 +18,8 @@
                  - [[Action boundary aspect]]
                  - [[Function boundary aspect]]
              - [Interception aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
-          - [[Property aspects]]          
+          - [[Property aspects]]
+          - [[Event aspects]]          
     3. [[Composites]]
         - [[Composites lifetime]]
         - [[Down casting composites]]
