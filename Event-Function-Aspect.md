@@ -14,7 +14,7 @@ public interface IDeveloper
 
 public class CSharpDeveloperMixin : IDeveloper
 {
-   public event Func<string> OnCodeCompleted;
+    public event Func<string> OnCodeCompleted;
 
     public string Code() {
         var onCodeCompleted = OnCodeCompleted;
