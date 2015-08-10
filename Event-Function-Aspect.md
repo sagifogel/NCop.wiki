@@ -71,7 +71,6 @@ public interface IDeveloper
 {
     [EventInterceptionAspect(typeof(SimpleEventInterceptionAspect))]
     event Func<string> OnCodeCompleted;
-
     string Code();
 }
 ```
