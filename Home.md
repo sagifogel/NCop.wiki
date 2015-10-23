@@ -18,6 +18,8 @@
                  - [[Action boundary aspect]]
                  - [[Function boundary aspect]]
              - [Interception aspect](https://github.com/sagifogel/NCop/wiki/MethodInterceptionAspect)
+                 - [[Action interception aspect]]
+                 - [[Function interception aspect]]               
           - [[Property aspects]]
           - [[Event aspects]]          
     3. [[Composites]]
