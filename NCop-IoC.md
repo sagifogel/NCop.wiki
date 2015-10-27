@@ -74,7 +74,7 @@ public class StructureMapAdapter : INCopDependencyContainerAdapter
     public void Register(TypeMap typeMap, ITypeMapCollection dependencies = null) {
         container.Configure(x => {
             var use = x.For(typeMap.ServiceType)
-                        .Use(typeMap.ConcreteType);
+                       .Use(typeMap.ConcreteType);
 
             if (typeMap.Name.IsNotNullOrEmpty()) {
                 use.Named(typeMap.Name);
