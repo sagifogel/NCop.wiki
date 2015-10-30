@@ -27,6 +27,7 @@
         - [[Down casting composites]]
         - [[Disposing composites]]
         - [[Dependable mixins]]
+        - [[Generic composites]]
         - [[Covariant composites]]
 
 3. [[How does it work?]]
