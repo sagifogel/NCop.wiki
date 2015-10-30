@@ -27,7 +27,7 @@ public interface ICSharpDeveloper : ICovariantDeveloper<CILLanguage>
 Now we can create a mixin that implements ICovariantDeveloper<CILLanguage> and annotate the `ICSharpDeveloper` to create the composite.
 ```C#
 
-public class GenericCovariantDeveloper<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
+public class GenericCovariantDeveloperMixin<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
 {
     private readonly T langugae = new T();
 
@@ -37,7 +37,7 @@ public class GenericCovariantDeveloper<T> : ICovariantDeveloper<T> where T : CIL
 }
 
 [TransientComposite]
-[Mixins(typeof(GenericCovariantDeveloper<CSharpLanguage>))]
+[Mixins(typeof(GenericCovariantDeveloperMixin<CSharpLanguage>))]
 public interface ICSharpDeveloper : ICovariantDeveloper<CILLanguage>
 {
 }
@@ -73,7 +73,7 @@ using System;
 
 namespace NCop.Samples
 {
-    public class GenericCovariantDeveloper<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
+    public class GenericCovariantDeveloperMixin<T> : ICovariantDeveloper<T> where T : CILLanguage, new()
     {
         private readonly T langugae = new T();
 
@@ -102,7 +102,7 @@ namespace NCop.Samples
     }
 
     [TransientComposite]
-    [Mixins(typeof(GenericCovariantDeveloper<CSharpLanguage>))]
+    [Mixins(typeof(GenericCovariantDeveloperMixin<CSharpLanguage>))]
     public interface ICSharpDeveloper : ICovariantDeveloper<CSharpLanguage>
     {
     }
