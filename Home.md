@@ -31,9 +31,6 @@
         - [[Covariant composites]]
 
 3. [[How does it work?]]
-4. IoC
-    1. [[NCop IoC]]
-    2. [[Integration with other IoC container]]
-   
+4. [[NCop IoC]]
 5. Future
     1. [[Roadmap]]
