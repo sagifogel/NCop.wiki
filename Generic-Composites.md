@@ -27,7 +27,7 @@ public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
 Now we can create a mixin that implements `IDeveloper<CSharpLanguage>` and annotate the `ICSharpDeveloper` to create the composite.
 ```C#
 
-public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
+public class GenericCSharpDeveloperMixin : IDeveloper<CSharpLanguage>
 {
     public string Code() {
         return new CSharpLanguage().Name;
@@ -35,7 +35,7 @@ public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
 }
 
 [TransientComposite]
-[Mixins(typeof(GenericCSharpDeveloperImpl))]
+[Mixins(typeof(GenericCSharpDeveloperMixin))]
 public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
 {
 }
@@ -90,7 +90,7 @@ namespace NCop.Samples
         }
     }
     
-    public class GenericCSharpDeveloperImpl : IDeveloper<CSharpLanguage>
+    public class GenericCSharpDeveloperMixin : IDeveloper<CSharpLanguage>
     {
         public string Code() {
             return new CSharpLanguage().Name;
@@ -98,7 +98,7 @@ namespace NCop.Samples
     }
 
     [TransientComposite]
-    [Mixins(typeof(GenericCSharpDeveloperImpl))]
+    [Mixins(typeof(GenericCSharpDeveloperMixin))]
     public interface ICSharpDeveloper : IDeveloper<CSharpLanguage>
     {
     }
@@ -106,11 +106,12 @@ namespace NCop.Samples
     class Program
     {
         static void Main(string[] args) {
+            ICSharpDeveloper developer = null;
             var container = new CompositeContainer();
 
             container.Configure();
-            var person = container.Resolve<ICSharpDeveloper>();
-            Console.WriteLine(person.Code());
+            developer = container.Resolve<ICSharpDeveloper>();
+            Console.WriteLine(developer.Code());
         }
     }
 }
