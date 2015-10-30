@@ -103,10 +103,9 @@ var container = new CompositeContainer(new CompositeRuntimeSettings {
     DependencyContainerAdapter = new StructureMapAdapter(smContainer)
 });
 ```
-* Register the object graph properly using your container:
+* Register the dependencies of the object graph properly using your container:
 ```c#
 smContainer.Configure(x => {
-    x.For<IDeveloper>().Use<CSharpDeveloperMixin>();
     x.For<ICSharpLanguageVersion>().Use<CSharp5LanguageVersion>();
 });
 ```
@@ -126,29 +125,12 @@ class Program
         });
 
         smContainer.Configure(x => {
-            x.For<IDeveloper>().Use<CSharpDeveloperMixin>();
             x.For<ICSharpLanguageVersion>().Use<CSharp5LanguageVersion>();
         });
 
         container.Configure();
         person = container.Resolve<IPerson>();
         person.Code();
-    }
-}
-```
-* Annotate the complex object graph `(CSharpDeveloperMixin)` with a `IgnoreRegistrationAttribute` attribute, thus passing the registration responsibility to the actual IoC Container:
-```c#
-[IgnoreRegistration]
-public class CSharpDeveloperMixin : IDeveloper
-{
-    private readonly ICSharpLanguageVersion languageVersion = null;
-
-    public CSharpDeveloperMixin(ICSharpLanguageVersion languageVersion) {
-        this.languageVersion = languageVersion;
-    }
-
-    public void Code() {
-        Console.WriteLine("C# {0} coding", languageVersion.Version);
     }
 }
 ```
@@ -201,7 +183,6 @@ namespace NCop.Samples
         }
     }
 
-    [IgnoreRegistration]
     public class CSharpDeveloperMixin : IDeveloper
     {
         private readonly ICSharpLanguageVersion languageVersion = null;
@@ -225,7 +206,6 @@ namespace NCop.Samples
             });
 
             smContainer.Configure(x => {
-                x.For<IDeveloper>().Use<CSharpDeveloperMixin>();
                 x.For<ICSharpLanguageVersion>().Use<CSharp5LanguageVersion>();
             });
 
