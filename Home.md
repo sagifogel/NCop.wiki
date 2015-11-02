@@ -29,7 +29,6 @@
         - [[Dependable mixins]]
         - [[Generic composites]]
         - [[Covariant composites]]
-
 3. [[How does it work?]]
 4. [[NCop IoC]]
 5. [[Roadmap]]
