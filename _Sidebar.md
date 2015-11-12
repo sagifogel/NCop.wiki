@@ -7,6 +7,7 @@
     - [[Method aspects]]
     - [[Property aspects]]
     - [[Event aspects]]
+    - [[Aspects proirity]]
 5. [[Composites]]
 6. [[How does it work?]]
 7. [[NCop IoC]]
