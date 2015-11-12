@@ -7,6 +7,7 @@
     - [[Method aspects]]
     - [[Property aspects]]
     - [[Event aspects]]
+    - [[Multiple Aspects]]
     - [[Aspects proirity]]
 5. [[Composites]]
 6. [[How does it work?]]
