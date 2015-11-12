@@ -6,12 +6,12 @@ You just need to annotate the same method multiple times with your desired aspec
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    [MethodInterceptionAspect(typeof(AnInterceptionAspectImpl))]
+    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]
     [MethodInterceptionAspect(typeof(AnotherInterceptionAspectImpl))]
     void Code();
 }
 
-public class AnInterceptionAspectImpl : ActionInterceptionAspect
+public class InterceptionAspectImpl: ActionInterceptionAspect
 {
     public override void OnInvoke(ActionInterceptionArgs args) {
         Console.WriteLine("OnInvoke of AnInterceptionAspect");
@@ -34,8 +34,8 @@ You can also mix different [Method Aspects](https://github.com/sagifogel/NCop/wi
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
+    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]         
     [OnMethodBoundaryAspect(typeof(OnMethodBoundaryAspectImpl))]
-    [MethodInterceptionAspect(typeof(AnInterceptionAspect))]
     void Code();
 }
 ```
