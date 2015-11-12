@@ -6,8 +6,8 @@ You just need to annotate the same method multiple times with your desired aspec
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]
     [MethodInterceptionAspect(typeof(AnotherInterceptionAspectImpl))]
+    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]
     void Code();
 }
 
@@ -33,8 +33,8 @@ So for the code below:
 [Mixins(typeof(CSharpDeveloperMixin))]
 public interface IDeveloper
 {
-    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]
     [MethodInterceptionAspect(typeof(AnotherInterceptionAspectImpl))]
+    [MethodInterceptionAspect(typeof(InterceptionAspectImpl))]
     void Code();
 }
 
