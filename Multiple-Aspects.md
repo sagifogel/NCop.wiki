@@ -1,3 +1,4 @@
+Please refer to [`Adding your first Aspect`](https://github.com/sagifogel/NCop/wiki/Adding-your-first-Aspect) If you haven't read it yet.<br/><br/> 
 **NCop** supports the option to run multiple aspects on the same method.<br/>
 You just need to annotate the same method multiple times with your desired aspect.
 ```c#
