@@ -24,6 +24,7 @@
           - [[Event aspects]]  
              - [[Event action aspect]]     
              - [[Event function aspect]]    
+          - [[Multiple Aspects]] 
           - [[Aspects priority]] 
     3. [[Composites]]
         - [[Composites lifetime]]
