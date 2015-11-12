@@ -8,7 +8,7 @@
     - [[Property aspects]]
     - [[Event aspects]]
     - [[Multiple Aspects]]
-    - [[Aspects proirity]]
+    - [[Aspects priority]]
 5. [[Composites]]
 6. [[How does it work?]]
 7. [[NCop IoC]]
