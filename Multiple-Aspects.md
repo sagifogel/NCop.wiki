@@ -34,7 +34,7 @@ You can also mix different [Method Aspects](https://github.com/sagifogel/NCop/wi
 public interface IDeveloper
 {
     [OnMethodBoundaryAspect(typeof(OnMethodBoundaryAspectImpl))]
-    [MethodInterceptionAspect(typeof(AnotherInterceptionAspectImpl))]
+    [MethodInterceptionAspect(typeof(AnInterceptionAspect))]
     void Code();
 }
 ```
