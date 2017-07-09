@@ -2,7 +2,8 @@
 
 If you so wish, you can still select to use your favourite IoC by creating an `INCopDependencyContainerAdapter` adapter.<br/> See below for examples of adapters for popular IoC's.
 
-##Using another IoC container
+**Using another IoC container**
+
 ```c#
 public interface INCopDependencyContainerAdapter : INCopDependencyContainer, INCopRegistry
 {
@@ -31,7 +32,8 @@ public interface ICanCreateChildContainer
     INCopDependencyContainer CreateChildContainer();
 }
 ```
-###Use structureMap
+**Use structureMap**
+
 ```c#
 public class StructureMapAdapter : INCopDependencyContainerAdapter
 {
