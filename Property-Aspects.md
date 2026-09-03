@@ -1,4 +1,4 @@
-Let's change a bit the contract that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by refactoring the `Code` method to a property.
+Let's change a bit the contract that we've created in the [`Composite Atom`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by refactoring the `Code` method to a property.
 
 ```C#
 using NCop.Mixins.Framework;
