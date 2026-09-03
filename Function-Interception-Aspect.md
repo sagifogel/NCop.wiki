@@ -1,4 +1,4 @@
-Let's change a bit the type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
+Let's change a bit the type that we've created in the [`Composite Atom`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.<br/>
 We will change the method from a subroutine (method that does not returns a value) to a function.
 ```C#
 public interface IDeveloper
