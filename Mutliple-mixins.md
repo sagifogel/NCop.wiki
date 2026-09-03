@@ -70,6 +70,7 @@ namespace NCop.Samples
 			container.Configure();
 			person = container.Resolve<IPerson>();
 			person.Code();
+                        person.Play();
 		}
 	}
 }
