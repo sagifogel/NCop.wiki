@@ -1,4 +1,4 @@
-Let's apply the aspect on the same type that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
+Let's apply the aspect on the same type that we've created in the [`Composite Atom`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example.
 
 ```C#
 using NCop.Mixins.Framework;
