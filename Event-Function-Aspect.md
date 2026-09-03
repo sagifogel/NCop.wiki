@@ -1,4 +1,4 @@
-Let's change a bit the contract that we've created in the [`Atom Composite`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by adding a `OnCodeCompleted` event.
+Let's change a bit the contract that we've created in the [`Composite Atom`](https://github.com/sagifogel/NCop/wiki/Building-Your-First-Composite) example by adding a `OnCodeCompleted` event.
 
 ```C#
 using NCop.Mixins.Framework;
